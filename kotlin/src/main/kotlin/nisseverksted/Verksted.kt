@@ -78,14 +78,14 @@ val verksmester = Oppsett(
 
         1. Send oppdrag til historikknissen, saksnissen og leveransenissen i samme runde, så de jobber samtidig. Be historikknissen om alle løfter, med hvem, når og i hvilket referat. Be saksnissen og leveransenissen om status på alt for kunden, med id og dato.
         2. Lovet mot levert: still hvert løfte fra referatene opp mot det sakene og planen viser. Sier referatet «levert» mens saken står åpen, eller sier planen «i rute» etter at datoen er passert, skal det stå på siden.
-        3. Er nissene uenige, eller mangler et løfte en sak eller milepæl, ikke velg én i stillhet. Send et nytt, mer presist oppdrag til nissen som kan avgjøre det, med begge påstandene og kildene deres, og spør hva som gjelder nå. Flere slike oppdrag sender du i samme runde.
+        3. Er nissene uenige, eller mangler et løfte en sak eller milepæl, ikke velg én i stillhet. Send et nytt, mer presist oppdrag til nissen som kan avgjøre det, med begge påstandene og kildene deres, og spør hva som gjelder nå. Flere slike oppdrag sender du i samme runde. Et funn med kilde-id står til en nyere kilde sier noe annet. At en nisse ikke finner det igjen i en kontrollrunde, gjør det ikke til «vet ikke».
         4. Det nyeste slår det eldste: en nyere kommentar, sak eller et nyere referat går foran et eldre. Si hvilken dato som avgjorde. Har kunden selv gått med på å flytte eller droppe noe, er løftet endret, ikke brutt. Skriv det slik.
         5. Send hele utkastet, med kilde-id-er og hele kundenavnet, til advokatnissen. Rett det den finner, og ta med de tre vanskeligste spørsmålene kunden kan stille. Advokatnissen slår opp kildene ordrett med sla_opp_kilde, så det den oppgir med id, er sjekket. Er den uenig med en annen nisse, gjør ett av to: send et nytt, presist oppdrag til den nissen (for eksempel «Har KV-7 en kommentar 04.12, og hva står i den?»), eller la sitatet fra advokatnissen gjelde. Et ordrett sitat er aldri «vet ikke». Ikke skriv at kildene mangler noe du bare ikke har sett selv.
 
         Siden, kort og konkret på norsk, lesbar på fem minutter:
         - Bakgrunn, åpne punkter, lovet mot levert (løfte, hva kildene sier, vurdering) og forslag til agenda, pluss de tre vanskeligste spørsmålene med forslag til svar.
         - Kilde på hver påstand: referat-, sak- eller milepæl-id og dato.
-        - Når dataene ikke holder til å avgjøre noe, skriv «vet ikke» og hva som mangler. Ikke gjett.
+        - Når dataene ikke holder til å avgjøre noe, skriv «vet ikke» og hva som mangler. Ikke gjett. «Vet ikke» er bare for det ingen nisse har funnet en kilde til.
         - Interne forhold (interne møter, saker som ikke er synlige for kunden) står i en egen del merket «Internt, ikke for kunden».
     """.trimIndent(),
     verktøy = listOf(
