@@ -14,95 +14,225 @@
 -->
 <style>
   :root {
-    --natt: #0b1324; --natt2: #13203a; --kant: #24365a; --snø: #e9eef7;
-    --dempet: #8fa0bf; --lys: #ffc65c; --rød: #e0574f; --grønn: #5fbf7f;
+    --natt: #060b19; --natt2: #0f1a30; --kant: #2a3d63; --snø: #f3f6fb; --dempet: #a5b5d3;
+    --gull: #ffcf6b; --lys: #ffcf6b; --rød: #e04545; --mørkrød: #8f1d22; --grønn: #46b374;
+    --gran: #1f5c3d; --tre: #5e3a20; --tre2: #84542f; --pergament: #f7ecd2; --blekk: #3b2a1a;
+    --skrift: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; color: var(--snø);
+    margin: 0; min-height: 100vh; color: var(--snø); position: relative; overflow-x: hidden;
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: radial-gradient(ellipse at top, #1d3159 0%, var(--natt) 65%) fixed;
+    background: linear-gradient(180deg, #0a1430 0%, var(--natt) 55%) fixed;
   }
-  header { display: flex; align-items: center; gap: 24px; padding: 14px 24px; border-bottom: 1px solid var(--kant); }
-  h1 { margin: 0; font-size: 22px; white-space: nowrap; }
-  h1 span { color: var(--lys); }
-  #oppgave { flex: 1; min-width: 0; color: var(--dempet); font-size: 14px; }
+  /* Stjernehimmel og nordlys bak alt */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; opacity: .8;
+    background-image:
+      radial-gradient(1.5px 1.5px at 7% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 18% 32%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 29% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 41% 22%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 53% 6%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 64% 28%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 95% 9%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 12% 58%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 47% 66%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 82% 62%, #fff 50%, transparent 51%);
+  }
+  .nordlys {
+    position: fixed; z-index: -1; left: -10%; right: -10%; top: -12vh; height: 55vh; pointer-events: none;
+    background: linear-gradient(100deg, transparent 10%, rgba(64, 224, 160, .35) 30%, rgba(80, 160, 255, .25) 50%,
+                rgba(170, 90, 255, .28) 70%, transparent 90%);
+    filter: blur(50px); opacity: .7; animation: nordlys 16s ease-in-out infinite alternate;
+  }
+  @keyframes nordlys { from { transform: translateX(-6%) skewY(-4deg); } to { transform: translateX(6%) skewY(3deg); } }
+  #snø { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+  header {
+    position: relative; display: flex; align-items: center; gap: 24px; padding: 16px 24px 22px;
+    background: linear-gradient(180deg, rgba(160, 30, 38, .95), rgba(110, 18, 26, .95));
+    border-bottom: 3px solid var(--gull); box-shadow: 0 6px 30px rgba(0, 0, 0, .45);
+  }
+  h1 { margin: 0; font: 600 30px/1.1 var(--skrift); white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+  h1 span { color: var(--gull); text-shadow: 0 0 14px rgba(255, 207, 107, .55); }
+  #oppgave { flex: 1; min-width: 0; color: #f6dcdc; font-size: 14px; font-style: italic; }
   .tall { display: flex; gap: 20px; font-variant-numeric: tabular-nums; }
   .tall div { text-align: right; }
-  .tall b { display: block; font-size: 19px; color: var(--lys); }
-  .tall small, h2 { color: var(--dempet); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
-  h2 { margin: 0 0 10px; font-weight: 600; }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px 24px 0; }
-  .panel { border: 1px solid var(--kant); border-radius: 14px; background: var(--natt2); padding: 12px 16px; }
+  .tall b { display: block; font: 700 22px/1.1 var(--skrift); color: var(--gull); }
+  .tall small { color: #f1c9c9; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+  /* Lysslyngen under toppen */
+  .slynge { position: absolute; left: 0; right: 0; bottom: -16px; height: 26px; display: flex;
+            justify-content: space-around; pointer-events: none; z-index: 2; }
+  .slynge::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+                    border-bottom: 2px solid #1c3a26; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .pære { position: relative; top: 6px; width: 11px; height: 16px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+          background: var(--farge); box-shadow: 0 0 10px 2px var(--farge); animation: blink 1.8s ease-in-out infinite alternate; }
+  .pære::before { content: ""; position: absolute; top: -4px; left: 3px; width: 5px; height: 5px; background: #2b3b2f; border-radius: 1px; }
+  .pære:nth-child(even) { top: 9px; }
+  @keyframes blink { from { opacity: 1; } to { opacity: .35; box-shadow: none; } }
 
-  #scene { position: relative; height: 440px; padding: 0; overflow: hidden; background: linear-gradient(#0f1a31, #17284d); }
-  #scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  line.spor { stroke: var(--kant); stroke-width: 2; }
-  line.spor.aktiv { stroke: var(--lys); stroke-dasharray: 6 6; animation: flyt 1s linear infinite; }
-  @keyframes flyt { to { stroke-dashoffset: -12; } }
-  .kort {
-    position: absolute; z-index: 1; transform: translate(-50%, -50%); width: 180px; padding: 10px 12px;
-    border-radius: 12px; background: var(--natt2); border: 2px solid var(--kant); text-align: center;
-    transition: border-color .3s, box-shadow .3s, opacity .3s;
+  h2 { margin: 0 0 10px; font: 600 15px/1.2 var(--skrift); color: var(--gull); letter-spacing: .5px; }
+  h2::before { content: "❄ "; color: #cfe3ff; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 26px 24px 0; }
+  .panel {
+    border: 1px solid var(--kant); border-radius: 16px; padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(22, 36, 66, .92), rgba(12, 21, 41, .94));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
   }
-  .kort .ikon { font-size: 34px; line-height: 1.1; display: inline-block; }
-  .kort .navn { font-weight: 600; }
-  .kort .status { font-size: 12px; color: var(--dempet); height: 34px; overflow: hidden; margin-top: 3px; }
-  .kort .tellere { font-size: 11px; color: var(--dempet); font-variant-numeric: tabular-nums; margin-top: 4px; }
-  .kort.venter { opacity: .5; }
-  .kort.jobber { border-color: var(--lys); box-shadow: 0 0 24px rgba(255, 198, 92, .45); }
+
+  /* Scenen: snølandskap om natten */
+  #scene { position: relative; height: 460px; padding: 0; overflow: hidden;
+           background: linear-gradient(#081229 0%, #142a57 62%, #22437f 100%); }
+  .måne { position: absolute; top: 22px; right: 34px; width: 54px; height: 54px; border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e2a6 70%);
+          box-shadow: 0 0 40px 10px rgba(255, 240, 190, .35); }
+  .landskap { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
+  .pynt { position: absolute; line-height: 1; pointer-events: none; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .35)); }
+  #scene svg#linjer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  line.spor { stroke: rgba(255, 255, 255, .18); stroke-width: 2; }
+  line.spor.aktiv { stroke: var(--gull); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 9;
+                    animation: flyt .8s linear infinite; filter: drop-shadow(0 0 3px var(--gull)); }
+  @keyframes flyt { to { stroke-dashoffset: -10; } }
+
+  /* Tømmerhyttene */
+  .kort {
+    position: absolute; z-index: 2; transform: translate(-50%, -50%); width: 184px; padding: 16px 12px 10px;
+    border-radius: 6px 6px 10px 10px; text-align: center; color: #fbeedd;
+    background:
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, .0) 0 13px, rgba(0, 0, 0, .22) 13px 15px),
+      linear-gradient(180deg, var(--tre2), var(--tre));
+    border: 2px solid #3d2412; box-shadow: 0 8px 18px rgba(0, 0, 0, .45);
+    transition: border-color .3s, box-shadow .3s, opacity .3s, filter .3s;
+  }
+  .kort::before { /* snø på taket */
+    content: ""; position: absolute; left: -10px; right: -10px; top: -13px; height: 20px; border-radius: 14px 14px 6px 6px;
+    background:
+      radial-gradient(circle at 15% 100%, #fff 5px, transparent 6px),
+      radial-gradient(circle at 40% 100%, #fff 4px, transparent 5px),
+      radial-gradient(circle at 70% 100%, #fff 6px, transparent 7px),
+      linear-gradient(#ffffff, #e3ecf8);
+    box-shadow: 0 3px 0 rgba(180, 200, 230, .6), 0 0 12px rgba(255, 255, 255, .25);
+  }
+  .kort .ikon { /* vinduet */
+    display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px;
+    font-size: 32px; line-height: 1; border-radius: 50%; border: 3px solid #3d2412;
+    background: radial-gradient(circle, #2b2116, #150f09); transition: background .4s, box-shadow .4s;
+  }
+  .kort .navn { font: 600 16px/1.2 var(--skrift); margin-top: 6px; }
+  .kort .status { font-size: 12px; color: #f3dfc4; height: 34px; overflow: hidden; margin-top: 3px; }
+  .kort .tellere { font-size: 11px; color: #dcc3a0; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .kort.venter { filter: grayscale(.55) brightness(.62); }
+  .kort.jobber { border-color: var(--gull); box-shadow: 0 0 30px rgba(255, 207, 107, .65), 0 8px 18px rgba(0, 0, 0, .45); }
+  .kort.jobber .ikon { background: radial-gradient(circle, #fff3c4, #ffc65c 55%, #d9822b);
+                       box-shadow: 0 0 22px 6px rgba(255, 198, 92, .7); }
   .kort.jobber .ikon { animation: hopp .8s ease-in-out infinite; }
   .kort.ferdig { border-color: var(--grønn); }
-  @keyframes hopp { 50% { transform: translateY(-6px); } }
-  .post { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 26px; pointer-events: none;
-          filter: drop-shadow(0 0 8px rgba(255, 198, 92, .9)); }
-  #tom { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-         text-align: center; color: var(--dempet); padding: 24px; }
-  #tom code { color: var(--lys); }
+  .kort.ferdig .ikon { background: radial-gradient(circle, #5d4a2a, #2b2116); }
+  .kort.mester { width: 214px; border-color: var(--gull);
+    background:
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 13px, rgba(0, 0, 0, .18) 13px 15px),
+      linear-gradient(180deg, #b72a30, #7a151b); }
+  .kort.mester::after { content: "⭐"; position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+                        font-size: 28px; filter: drop-shadow(0 0 10px rgba(255, 220, 120, .9)); animation: glimt 2.4s ease-in-out infinite; }
+  @keyframes glimt { 50% { transform: translateX(-50%) scale(1.18) rotate(8deg); } }
+  @keyframes hopp { 50% { transform: translateY(-5px); } }
+  .post { position: absolute; z-index: 3; transform: translate(-50%, -50%); font-size: 28px; pointer-events: none;
+          filter: drop-shadow(0 0 10px rgba(255, 207, 107, 1)); }
+  .gnist { position: absolute; z-index: 3; transform: translate(-50%, -50%); font-size: 14px; pointer-events: none; }
+  #tom { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+         text-align: center; color: var(--snø); padding: 24px; font-size: 16px; text-shadow: 0 2px 6px #000; }
+  #tom code { color: var(--gull); }
+  #godjul {
+    position: absolute; z-index: 5; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(.6); opacity: 0;
+    padding: 14px 30px; border-radius: 16px; white-space: nowrap; pointer-events: none;
+    font: 700 34px/1.2 var(--skrift); color: var(--gull); text-shadow: 0 0 18px rgba(255, 207, 107, .7);
+    background: rgba(120, 18, 26, .92); border: 3px solid var(--gull); box-shadow: 0 0 50px rgba(255, 207, 107, .5);
+    transition: opacity .5s, transform .5s cubic-bezier(.2, 1.6, .4, 1);
+  }
+  #godjul.vis { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  #strøm { height: 440px; overflow: auto; font-size: 13px; }
-  #strøm .linje { padding: 6px 0; border-bottom: 1px solid #1d2c4b; }
-  #strøm .tid { color: var(--dempet); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  #strøm { height: 460px; overflow: auto; font-size: 13px; }
+  #strøm .linje { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  #strøm .tid { color: var(--gull); font-variant-numeric: tabular-nums; margin-right: 6px; opacity: .8; }
   #strøm .tekst { display: block; color: var(--dempet); margin-top: 2px; white-space: pre-wrap; }
   #strøm .feil { color: var(--rød); }
 
   section { padding: 16px 24px 0; }
-  section:last-of-type { padding-bottom: 24px; }
+  section:last-of-type { padding-bottom: 28px; }
   .kontroller { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
-  .kontroller .klokke { font-variant-numeric: tabular-nums; color: var(--dempet); min-width: 90px; text-align: right; }
+  .kontroller label { color: var(--dempet); }
+  .kontroller .klokke { font: 600 15px var(--skrift); font-variant-numeric: tabular-nums; color: var(--gull); min-width: 100px; text-align: right; }
   button, select {
-    background: #1d2c4b; color: var(--snø); border: 1px solid var(--kant); border-radius: 8px;
-    padding: 6px 12px; font: inherit; cursor: pointer;
+    background: linear-gradient(180deg, #b72a30, #7a151b); color: #fff; border: 1px solid var(--gull);
+    border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
   }
-  button.på { border-color: var(--lys); color: var(--lys); }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--lys); outline-offset: 2px; }
-  input[type=range] { flex: 1; accent-color: var(--lys); }
-  .rad { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; height: 28px; }
-  .rad .navn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bane { position: relative; height: 16px; background: #0f1a31; border-radius: 4px; }
-  .stolpe { position: absolute; top: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #c98a1c, var(--lys)); }
-  .stolpe.ferdig { background: linear-gradient(90deg, #2f7a4b, var(--grønn)); }
-  .merke { position: absolute; top: -3px; width: 2px; height: 22px; background: rgba(255, 255, 255, .5); }
-  .merke.verktøy { background: #9fd0ff; top: 3px; height: 10px; }
-  .nålinje { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--rød); }
+  select { border-radius: 10px; }
+  button.på { background: linear-gradient(180deg, #ffe3a1, var(--gull)); color: #4a1a0c; box-shadow: 0 0 16px rgba(255, 207, 107, .6); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  input[type=range] { flex: 1; accent-color: var(--rød); }
+  .rad { display: grid; grid-template-columns: 184px minmax(0, 1fr); align-items: center; height: 30px; }
+  .rad .navn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--skrift); }
+  .bane { position: relative; height: 16px; background: rgba(255, 255, 255, .06); border-radius: 8px; }
+  .stolpe { position: absolute; top: 0; height: 100%; border-radius: 8px; background-size: 22px 22px;
+            background-image: repeating-linear-gradient(-45deg, #e04545 0 6px, #fff 6px 11px);
+            animation: polkagris 1s linear infinite; box-shadow: 0 0 10px rgba(224, 69, 69, .5); }
+  .stolpe.ferdig { animation: none; box-shadow: none;
+                   background-image: linear-gradient(180deg, #57c486, #23784a); }
+  @keyframes polkagris { to { background-position: 22px 0; } }
+  .merke { position: absolute; top: -3px; width: 2px; height: 22px; background: rgba(255, 255, 255, .6); }
+  .merke.verktøy { background: var(--gull); top: 3px; height: 10px; }
+  .nålinje { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--gull); box-shadow: 0 0 8px var(--gull); }
+  .rad:first-child .nålinje::after { content: "🛷"; position: absolute; top: -20px; left: -12px; font-size: 18px; }
   .forklaring { font-size: 12px; color: var(--dempet); margin-top: 8px; }
-  #resultat { white-space: pre-wrap; font-size: 14px; margin: 0; font-family: inherit; }
+
+  /* Svaret på pergament */
+  .pergament {
+    background: radial-gradient(ellipse at 30% 20%, #fff8e6, var(--pergament) 60%, #ead9b4);
+    color: var(--blekk); border: 2px solid #c9a86a; box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  }
+  .pergament h2 { color: var(--mørkrød); }
+  .pergament h2::before { content: "📜 "; }
+  #resultat { white-space: pre-wrap; font: 15px/1.55 var(--skrift); margin: 0; color: var(--blekk); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #snø { display: none; }
+  }
 </style>
 </head>
 <body>
+<div class="nordlys" aria-hidden="true"></div>
+<canvas id="snø" aria-hidden="true"></canvas>
 <header>
-  <h1>🍪 Sju slag <span>verkstedet</span></h1>
+  <h1>🍪 Sju slag <span>nisseverkstedet</span></h1>
   <div id="oppgave">Venter på verkstedet …</div>
   <div class="tall">
     <div><b id="kall">0</b><small>kall</small></div>
     <div><b id="inn">0</b><small>tokens inn</small></div>
     <div><b id="ut">0</b><small>tokens ut</small></div>
   </div>
+  <div class="slynge" id="slynge" aria-hidden="true"></div>
 </header>
 
 <main>
   <div id="scene" class="panel" aria-label="Verkstedet: verksmesteren og nissene">
+    <div class="måne" aria-hidden="true"></div>
+    <svg class="landskap" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 16 Q18 6 38 14 T76 10 T100 14 V40 H0Z" fill="#b9cbe6" opacity=".55"/>
+      <path d="M0 24 Q24 14 50 22 T100 20 V40 H0Z" fill="#e9f0fa"/>
+      <path d="M0 31 Q30 25 60 30 T100 29 V40 H0Z" fill="#ffffff"/>
+    </svg>
+    <span class="pynt" style="left:2%;bottom:30%;font-size:54px" aria-hidden="true">🌲</span>
+    <span class="pynt" style="left:6.5%;bottom:24%;font-size:38px" aria-hidden="true">🌲</span>
+    <span class="pynt" style="right:2%;bottom:29%;font-size:58px" aria-hidden="true">🌲</span>
+    <span class="pynt" style="right:7%;bottom:22%;font-size:36px" aria-hidden="true">🌲</span>
+    <span class="pynt" style="left:50%;bottom:2%;transform:translateX(-50%);font-size:36px" aria-hidden="true">⛄</span>
+    <span class="pynt" style="left:24%;top:9%;font-size:22px;opacity:.85" aria-hidden="true">✨</span>
     <svg id="linjer" aria-hidden="true"></svg>
+    <div id="godjul" role="status">🎄 God jul! Siden er klar 🎄</div>
     <div id="tom">
       <div>Ingen kjøring ennå.<br>Kjør verkstedet, for eksempel <code>./gradlew run</code> i <code>kotlin/</code>,
       så dukker nissene opp her.<br><br>Siden leser <code>logg/verksted.js</code> hvert sekund.</div>
@@ -133,7 +263,7 @@
 </section>
 
 <section>
-  <div class="panel">
+  <div class="panel pergament">
     <h2>Verksmesterens svar</h2>
     <pre id="resultat">Kommer når verksmesteren er ferdig. Hele siden står i terminalen. Loggen har bare starten.</pre>
   </div>
@@ -218,7 +348,7 @@
     plass = new Map();
     const nisser = [...liste].filter(([, a]) => a.nivå > 0);
     for (const [navn, a] of liste) {
-      let x = 50, y = 20;
+      let x = 50, y = 28;
       if (a.nivå > 0) {
         const i = nisser.findIndex(([n]) => n === navn);
         x = nisser.length === 1 ? 50 : 13 + i * (74 / (nisser.length - 1));
@@ -324,7 +454,7 @@
     for (const [navn, p] of plass) {
       const x = agenter.get(navn);
       const klasse = !x ? 'venter' : x.jobber ? 'jobber' : x.stolper.length ? 'ferdig' : 'venter';
-      p.kort.className = 'kort ' + klasse;
+      p.kort.className = 'kort ' + klasse + (p.nivå === 0 ? ' mester' : '');
       const [, , status, tellere] = p.kort.children;
       const st = x ? x.status : 'venter';
       if (status.textContent !== st) status.textContent = st;
@@ -350,7 +480,22 @@
       post.style.left = fra.x + (til.x - fra.x) * e + '%';
       post.style.top = fra.y + (til.y - fra.y) * e + '%';
       scene.append(post);
+      // Gnister bak posten
+      for (let k = 1; k <= 4; k++) {
+        const q = p - k * .045;
+        if (q <= 0) break;
+        const eq = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        const g = el('div', 'gnist', '✨');
+        g.style.left = fra.x + (til.x - fra.x) * eq + '%';
+        g.style.top = fra.y + (til.y - fra.y) * eq + '%';
+        g.style.opacity = 1 - k * .22;
+        scene.append(g);
+      }
     }
+    // God jul når verksmesteren er ferdig, med konfetti
+    const ferdigVist = !!(ferdigHendelse() && ferdigHendelse().ms <= t);
+    if (ferdigVist && !julVist) { julVist = true; feir(); }
+    if (!ferdigVist) julVist = false;
 
     tegnTidslinje(agenter, s);
     tegnStrøm(false);
@@ -439,6 +584,71 @@
   // verkstedet.html#t=40 åpner kjøringen 40 sekunder inn, stoppet der.
   const hopp = location.hash.match(/^#t=(\d+)/);
   if (hopp) { settModus('manuell'); t = Number(hopp[1]) * 1000; }
+
+  // ---------- Julepynt: lysslynge, snø og konfetti ----------
+  let julVist = false;
+  const rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FARGER = ['#ff4d4d', '#ffcf6b', '#46d37f', '#5aa9ff', '#ff8adf'];
+
+  function lagSlynge() {
+    const slynge = $('slynge');
+    slynge.replaceChildren();
+    const antall = Math.max(8, Math.floor(innerWidth / 42));
+    for (let i = 0; i < antall; i++) {
+      const p = el('span', 'pære');
+      p.style.setProperty('--farge', FARGER[i % FARGER.length]);
+      p.style.animationDelay = (i % 5) * .35 + 's';
+      slynge.append(p);
+    }
+  }
+
+  const lerret = $('snø');
+  const ctx = lerret.getContext('2d');
+  let flak = [];
+  function størrelse() {
+    const d = devicePixelRatio || 1;
+    lerret.width = innerWidth * d; lerret.height = innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  const nyttFlak = (y, farge) => ({
+    x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight,
+    r: farge ? 3 + Math.random() * 3 : .8 + Math.random() * 2.4,
+    v: farge ? 1.5 + Math.random() * 2.5 : .3 + Math.random() * .9,
+    s: Math.random() * Math.PI * 2, farge, vri: Math.random() * Math.PI,
+  });
+  function snø() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const f of flak) {
+      f.y += f.v; f.s += .012; f.vri += .08;
+      const x = f.x + Math.sin(f.s) * 18;
+      if (f.farge) {
+        ctx.save(); ctx.translate(x, f.y); ctx.rotate(f.vri);
+        ctx.fillStyle = f.farge; ctx.fillRect(-f.r, -f.r / 2, f.r * 2, f.r);
+        ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
+      }
+      if (f.y > innerHeight + 10) { if (f.farge) f.død = true; else { f.y = -10; f.x = Math.random() * innerWidth; } }
+    }
+    flak = flak.filter(f => !f.død);
+    requestAnimationFrame(snø);
+  }
+  function feir() {
+    const g = $('godjul');
+    g.classList.add('vis');
+    setTimeout(() => g.classList.remove('vis'), 5000);
+    if (rolig) return;
+    for (let i = 0; i < 160; i++) flak.push(nyttFlak(-Math.random() * innerHeight * .6, FARGER[i % FARGER.length]));
+  }
+
+  lagSlynge();
+  addEventListener('resize', () => { lagSlynge(); størrelse(); });
+  if (!rolig) {
+    størrelse();
+    for (let i = 0; i < 140; i++) flak.push(nyttFlak());
+    requestAnimationFrame(snø);
+  }
 
   requestAnimationFrame(tegn);
 </script>
