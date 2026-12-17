@@ -58,6 +58,8 @@ verksted({"n":4,"ms":5,"type":"oppdrag","agent":"verksmesteren","til":"lagerniss
 
 Typene er `start`, `tenker`, `verktoy`, `oppdrag`, `svar` og `ferdig`. `VERKSTED_LOGG=0` i `.env` slår den av.
 
+Åpne `verkstedet.html` i nettleseren (`open verkstedet.html`) for å se verkstedet mens det jobber: oppdrag som går ut og svar som kommer tilbake, verktøykall, tokens og en tidslinje der det synes at nissene jobber samtidig. «Spill av» viser siste kjøring på nytt, raskere, og `verkstedet.html#t=40` åpner kjøringen 40 sekunder inn. Den virker uten server.
+
 ## Hva ligger her
 
 ```

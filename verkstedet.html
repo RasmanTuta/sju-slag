@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sju slag – verkstedet</title>
+<!--
+  Verkstedvisningen. Åpne filen i nettleseren (open verkstedet.html) og kjør
+  verkstedet i et hvilket som helst av språkene. Siden leser logg/verksted.js
+  hvert sekund og viser nissene mens de jobber: oppdrag som går ut, svar som
+  kommer tilbake, verktøykall, tokens og en tidslinje der det synes at nissene
+  jobber samtidig. «Spill av» viser siste kjøring på nytt, raskere, til demoen.
+  Filen lastes med en script-tagg, så den virker uten server.
+-->
+<style>
+  :root {
+    --natt: #0b1324; --natt2: #13203a; --kant: #24365a; --snø: #e9eef7;
+    --dempet: #8fa0bf; --lys: #ffc65c; --rød: #e0574f; --grønn: #5fbf7f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--snø);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse at top, #1d3159 0%, var(--natt) 65%) fixed;
+  }
+  header { display: flex; align-items: center; gap: 24px; padding: 14px 24px; border-bottom: 1px solid var(--kant); }
+  h1 { margin: 0; font-size: 22px; white-space: nowrap; }
+  h1 span { color: var(--lys); }
+  #oppgave { flex: 1; min-width: 0; color: var(--dempet); font-size: 14px; }
+  .tall { display: flex; gap: 20px; font-variant-numeric: tabular-nums; }
+  .tall div { text-align: right; }
+  .tall b { display: block; font-size: 19px; color: var(--lys); }
+  .tall small, h2 { color: var(--dempet); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+  h2 { margin: 0 0 10px; font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px 24px 0; }
+  .panel { border: 1px solid var(--kant); border-radius: 14px; background: var(--natt2); padding: 12px 16px; }
+
+  #scene { position: relative; height: 440px; padding: 0; overflow: hidden; background: linear-gradient(#0f1a31, #17284d); }
+  #scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  line.spor { stroke: var(--kant); stroke-width: 2; }
+  line.spor.aktiv { stroke: var(--lys); stroke-dasharray: 6 6; animation: flyt 1s linear infinite; }
+  @keyframes flyt { to { stroke-dashoffset: -12; } }
+  .kort {
+    position: absolute; z-index: 1; transform: translate(-50%, -50%); width: 180px; padding: 10px 12px;
+    border-radius: 12px; background: var(--natt2); border: 2px solid var(--kant); text-align: center;
+    transition: border-color .3s, box-shadow .3s, opacity .3s;
+  }
+  .kort .ikon { font-size: 34px; line-height: 1.1; display: inline-block; }
+  .kort .navn { font-weight: 600; }
+  .kort .status { font-size: 12px; color: var(--dempet); height: 34px; overflow: hidden; margin-top: 3px; }
+  .kort .tellere { font-size: 11px; color: var(--dempet); font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .kort.venter { opacity: .5; }
+  .kort.jobber { border-color: var(--lys); box-shadow: 0 0 24px rgba(255, 198, 92, .45); }
+  .kort.jobber .ikon { animation: hopp .8s ease-in-out infinite; }
+  .kort.ferdig { border-color: var(--grønn); }
+  @keyframes hopp { 50% { transform: translateY(-6px); } }
+  .post { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 26px; pointer-events: none;
+          filter: drop-shadow(0 0 8px rgba(255, 198, 92, .9)); }
+  #tom { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+         text-align: center; color: var(--dempet); padding: 24px; }
+  #tom code { color: var(--lys); }
+
+  #strøm { height: 440px; overflow: auto; font-size: 13px; }
+  #strøm .linje { padding: 6px 0; border-bottom: 1px solid #1d2c4b; }
+  #strøm .tid { color: var(--dempet); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  #strøm .tekst { display: block; color: var(--dempet); margin-top: 2px; white-space: pre-wrap; }
+  #strøm .feil { color: var(--rød); }
+
+  section { padding: 16px 24px 0; }
+  section:last-of-type { padding-bottom: 24px; }
+  .kontroller { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .kontroller .klokke { font-variant-numeric: tabular-nums; color: var(--dempet); min-width: 90px; text-align: right; }
+  button, select {
+    background: #1d2c4b; color: var(--snø); border: 1px solid var(--kant); border-radius: 8px;
+    padding: 6px 12px; font: inherit; cursor: pointer;
+  }
+  button.på { border-color: var(--lys); color: var(--lys); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--lys); outline-offset: 2px; }
+  input[type=range] { flex: 1; accent-color: var(--lys); }
+  .rad { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; height: 28px; }
+  .rad .navn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bane { position: relative; height: 16px; background: #0f1a31; border-radius: 4px; }
+  .stolpe { position: absolute; top: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #c98a1c, var(--lys)); }
+  .stolpe.ferdig { background: linear-gradient(90deg, #2f7a4b, var(--grønn)); }
+  .merke { position: absolute; top: -3px; width: 2px; height: 22px; background: rgba(255, 255, 255, .5); }
+  .merke.verktøy { background: #9fd0ff; top: 3px; height: 10px; }
+  .nålinje { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--rød); }
+  .forklaring { font-size: 12px; color: var(--dempet); margin-top: 8px; }
+  #resultat { white-space: pre-wrap; font-size: 14px; margin: 0; font-family: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍪 Sju slag <span>verkstedet</span></h1>
+  <div id="oppgave">Venter på verkstedet …</div>
+  <div class="tall">
+    <div><b id="kall">0</b><small>kall</small></div>
+    <div><b id="inn">0</b><small>tokens inn</small></div>
+    <div><b id="ut">0</b><small>tokens ut</small></div>
+  </div>
+</header>
+
+<main>
+  <div id="scene" class="panel" aria-label="Verkstedet: verksmesteren og nissene">
+    <svg id="linjer" aria-hidden="true"></svg>
+    <div id="tom">
+      <div>Ingen kjøring ennå.<br>Kjør verkstedet, for eksempel <code>./gradlew run</code> i <code>kotlin/</code>,
+      så dukker nissene opp her.<br><br>Siden leser <code>logg/verksted.js</code> hvert sekund.</div>
+    </div>
+  </div>
+  <div id="strøm" class="panel" aria-live="polite" aria-label="Hendelser, nyeste først"><h2>Hendelser</h2><div id="linjene"></div></div>
+</main>
+
+<section>
+  <div class="panel">
+    <div class="kontroller">
+      <button id="live" class="på" type="button">● Live</button>
+      <button id="spill" type="button">▶ Spill av</button>
+      <label>Fart
+        <select id="fart">
+          <option value="1">1×</option><option value="3">3×</option>
+          <option value="5" selected>5×</option><option value="10">10×</option>
+        </select>
+      </label>
+      <input id="spole" type="range" min="0" max="0" value="0" aria-label="Spol i kjøringen">
+      <span class="klokke" id="klokke">0:00</span>
+    </div>
+    <h2>Tidslinje: hvem jobber når</h2>
+    <div id="tidslinje"></div>
+    <div class="forklaring">Stolpe: nissen jobber med et oppdrag. Hvite streker: runder med modellen. Blå: verktøykall.
+      Stolper som overlapper, er nisser som jobber samtidig.</div>
+  </div>
+</section>
+
+<section>
+  <div class="panel">
+    <h2>Verksmesterens svar</h2>
+    <pre id="resultat">Kommer når verksmesteren er ferdig. Hele siden står i terminalen. Loggen har bare starten.</pre>
+  </div>
+</section>
+
+<script>
+  'use strict';
+
+  // ---------- Lesing av hendelsesfilen ----------
+  let hendelser = [];
+  let mottatt = [];
+  window.verksted = h => { mottatt.push(h); };
+
+  let modus = 'live';             // live | avspilling | manuell
+  let t = 0;                      // tiden vi viser, i ms fra start
+  let sistMottattKl = performance.now();
+  let sistFrame = performance.now();
+
+  function last() {
+    mottatt = [];
+    const s = document.createElement('script');
+    s.src = 'logg/verksted.js?' + Date.now();
+    s.onload = () => { s.remove(); ta(mottatt); };
+    s.onerror = () => { s.remove(); };
+    document.head.appendChild(s);
+  }
+
+  function ta(nye) {
+    const lik = nye.length === hendelser.length && nye.at(-1)?.n === hendelser.at(-1)?.n
+      && nye[0]?.tekst === hendelser[0]?.tekst;
+    if (lik) return;
+    // En ny kjøring mens vi spiller av eller spoler: tilbake til live. Ikke ved
+    // første lasting, så verkstedet.html#t=40 blir stående der.
+    const nyKjøring = hendelser.length > 0 && (nye.length < hendelser.length || nye[0]?.tekst !== hendelser[0]?.tekst);
+    hendelser = nye;
+    sistMottattKl = performance.now();
+    if (nyKjøring && modus !== 'live') settModus('live');
+    byggScene();
+    tegnStrøm(true);
+  }
+
+  setInterval(last, 1000);
+  last();
+
+  // ---------- Hjelpere ----------
+  const $ = id => document.getElementById(id);
+  function el(tag, klasse, tekst) {
+    const e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (tekst != null) e.textContent = tekst;
+    return e;
+  }
+  const tall = n => Number(n || 0).toLocaleString('nb-NO');
+  const klokke = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const ferdigHendelse = () => hendelser.find(h => h.type === 'ferdig');
+  const slutt = () => (ferdigHendelse()?.ms ?? hendelser.at(-1)?.ms ?? 0);
+  const REISE = 1400; // ms en post bruker mellom to nisser
+
+  // ---------- Scenen: én plass per agent ----------
+  let plass = new Map();   // navn -> {x, y, ikon, nivå, kort}
+  let agentnøkkel = '';
+
+  function agentene() {
+    const liste = new Map();
+    for (const h of hendelser) {
+      if (h.type === 'start' && !liste.has(h.agent)) liste.set(h.agent, { ikon: h.ikon, nivå: h.niva });
+      if (h.type === 'oppdrag' && !liste.has(h.til)) liste.set(h.til, { ikon: '🤖', nivå: 1 });
+      if (h.type === 'start') Object.assign(liste.get(h.agent), { ikon: h.ikon, nivå: h.niva });
+    }
+    return liste;
+  }
+
+  function byggScene() {
+    const liste = agentene();
+    const nøkkel = [...liste.keys()].join('|');
+    $('tom').style.display = liste.size ? 'none' : 'flex';
+    if (nøkkel === agentnøkkel) return;
+    agentnøkkel = nøkkel;
+
+    const scene = $('scene');
+    scene.querySelectorAll('.kort').forEach(k => k.remove());
+    plass = new Map();
+    const nisser = [...liste].filter(([, a]) => a.nivå > 0);
+    for (const [navn, a] of liste) {
+      let x = 50, y = 20;
+      if (a.nivå > 0) {
+        const i = nisser.findIndex(([n]) => n === navn);
+        x = nisser.length === 1 ? 50 : 13 + i * (74 / (nisser.length - 1));
+        y = 74;
+      }
+      const kort = el('div', 'kort venter');
+      kort.style.left = x + '%';
+      kort.style.top = y + '%';
+      kort.append(el('div', 'ikon', a.ikon), el('div', 'navn', navn), el('div', 'status', 'venter'), el('div', 'tellere', ''));
+      scene.append(kort);
+      plass.set(navn, { x, y, ikon: a.ikon, nivå: a.nivå, kort });
+    }
+    const svg = $('linjer');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.innerHTML = '';
+    const mester = [...plass].find(([, p]) => p.nivå === 0)?.[1];
+    for (const [navn, p] of plass) {
+      if (!mester || p === mester) continue;
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', mester.x); l.setAttribute('y1', mester.y);
+      l.setAttribute('x2', p.x); l.setAttribute('y2', p.y);
+      l.setAttribute('vector-effect', 'non-scaling-stroke');
+      l.setAttribute('class', 'spor');
+      l.dataset.nisse = navn;
+      svg.append(l);
+    }
+  }
+
+  // ---------- Tilstanden ved tiden t ----------
+  function tilstand(t) {
+    const a = new Map();
+    const hent = navn => {
+      if (!a.has(navn)) a.set(navn, { stolper: [], merker: [], runder: 0, verktøy: 0, inn: 0, ut: 0, status: 'venter' });
+      return a.get(navn);
+    };
+    const sum = { kall: 0, inn: 0, ut: 0 };
+    for (const h of hendelser) {
+      if (h.ms > t) break;
+      const x = hent(h.agent);
+      switch (h.type) {
+        case 'start':
+          x.stolper.push({ fra: h.ms, til: null });
+          x.status = h.niva > 0 ? '📨 ' + h.tekst : 'leser oppgaven';
+          break;
+        case 'tenker':
+          x.runder++; x.inn += h.inn; x.ut += h.ut;
+          sum.kall++; sum.inn += h.inn; sum.ut += h.ut;
+          x.merker.push({ ms: h.ms, type: 'tenker' });
+          x.status = 'tenker (runde ' + h.runde + ')';
+          break;
+        case 'verktoy':
+          x.verktøy++;
+          x.merker.push({ ms: h.ms, type: 'verktøy' });
+          x.status = (h.feil ? '⚠ ' : '→ ') + h.verktoy + ' ' + (h.input || '');
+          break;
+        case 'oppdrag':
+          x.status = '📜 oppdrag til ' + h.til;
+          break;
+        case 'svar':
+        case 'ferdig': {
+          const s = x.stolper.at(-1);
+          if (s && s.til == null) s.til = h.ms;
+          x.status = h.type === 'ferdig' ? '🎄 ferdig' : '🎁 svarte ' + h.til;
+          if (h.type === 'svar' && h.til) hent(h.til).status = '🎁 svar fra ' + h.agent;
+          break;
+        }
+      }
+    }
+    for (const x of a.values()) x.jobber = x.stolper.some(s => s.til == null);
+    return { agenter: a, sum };
+  }
+
+  // ---------- Tegning ----------
+  let sistStrøm = -1;
+
+  function tegn() {
+    const nå = performance.now();
+    const dt = nå - sistFrame;
+    sistFrame = nå;
+    const s = slutt();
+    if (modus === 'live') {
+      const ferdig = ferdigHendelse();
+      const siste = hendelser.at(-1)?.ms ?? 0;
+      t = ferdig ? Math.min(siste + REISE, siste + (nå - sistMottattKl)) : siste + (nå - sistMottattKl);
+    } else if (modus === 'avspilling') {
+      t += dt * Number($('fart').value);
+      if (t >= s + REISE) { t = s + REISE; settModus('manuell'); }
+    }
+
+    const { agenter, sum } = tilstand(t);
+    $('kall').textContent = tall(sum.kall);
+    $('inn').textContent = tall(sum.inn);
+    $('ut').textContent = tall(sum.ut);
+    const start = hendelser.find(h => h.type === 'start' && h.niva === 0);
+    $('oppgave').textContent = start ? start.tekst : 'Venter på verkstedet …';
+    $('klokke').textContent = klokke(Math.min(t, s)) + ' / ' + klokke(s);
+    const spole = $('spole');
+    spole.max = s;
+    if (document.activeElement !== spole) spole.value = Math.min(t, s);
+
+    // Kortene og sporene
+    for (const [navn, p] of plass) {
+      const x = agenter.get(navn);
+      const klasse = !x ? 'venter' : x.jobber ? 'jobber' : x.stolper.length ? 'ferdig' : 'venter';
+      p.kort.className = 'kort ' + klasse;
+      const [, , status, tellere] = p.kort.children;
+      const st = x ? x.status : 'venter';
+      if (status.textContent !== st) status.textContent = st;
+      const te = x ? `${x.runder} ${x.runder === 1 ? 'runde' : 'runder'} · ${x.verktøy} verktøykall · ${tall(x.inn + x.ut)} tokens` : '';
+      if (tellere.textContent !== te) tellere.textContent = te;
+    }
+    document.querySelectorAll('line.spor').forEach(l => {
+      l.classList.toggle('aktiv', !!agenter.get(l.dataset.nisse)?.jobber);
+    });
+
+    // Postene som er underveis: oppdrag ut, svar tilbake
+    const scene = $('scene');
+    scene.querySelectorAll('.post').forEach(p => p.remove());
+    for (const h of hendelser) {
+      if (h.ms > t) break;
+      const alder = t - h.ms;
+      if (alder > REISE || (h.type !== 'oppdrag' && h.type !== 'svar')) continue;
+      const fra = plass.get(h.agent), til = plass.get(h.til);
+      if (!fra || !til) continue;
+      const p = alder / REISE;
+      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const post = el('div', 'post', h.type === 'oppdrag' ? '📜' : '🎁');
+      post.style.left = fra.x + (til.x - fra.x) * e + '%';
+      post.style.top = fra.y + (til.y - fra.y) * e + '%';
+      scene.append(post);
+    }
+
+    tegnTidslinje(agenter, s);
+    tegnStrøm(false);
+    const f = ferdigHendelse();
+    $('resultat').textContent = f && f.ms <= t
+      ? f.tekst + (f.tekst.endsWith('…') ? '\n\n(Resten av siden står i terminalen.)' : '')
+      : 'Kommer når verksmesteren er ferdig. Hele siden står i terminalen. Loggen har bare starten.';
+    requestAnimationFrame(tegn);
+  }
+
+  let sistTidslinje = 0;
+  function tegnTidslinje(agenter, s) {
+    if (performance.now() - sistTidslinje < 100) return;
+    sistTidslinje = performance.now();
+    const bredde = Math.max(s, 1);
+    const pst = ms => Math.min(100, (ms / bredde) * 100) + '%';
+    const rot = $('tidslinje');
+    rot.replaceChildren();
+    for (const [navn, p] of plass) {
+      const x = agenter.get(navn);
+      const rad = el('div', 'rad');
+      const bane = el('div', 'bane');
+      rad.append(el('div', 'navn', p.ikon + ' ' + navn), bane);
+      for (const st of x?.stolper ?? []) {
+        const b = el('div', 'stolpe' + (st.til != null ? ' ferdig' : ''));
+        const til = st.til ?? Math.min(t, s);
+        b.style.left = pst(st.fra);
+        b.style.width = `calc(${pst(til)} - ${pst(st.fra)})`;
+        bane.append(b);
+      }
+      for (const m of x?.merker ?? []) {
+        const e = el('div', 'merke' + (m.type === 'verktøy' ? ' verktøy' : ''));
+        e.style.left = pst(m.ms);
+        bane.append(e);
+      }
+      const linje = el('div', 'nålinje');
+      linje.style.left = pst(Math.min(t, s));
+      bane.append(linje);
+      rot.append(rad);
+    }
+  }
+
+  // Hendelsene, nyeste først. Tegnes bare når antallet synlige endrer seg.
+  function tegnStrøm(tving) {
+    const synlige = hendelser.filter(h => h.ms <= t);
+    if (!tving && synlige.length === sistStrøm) return;
+    sistStrøm = synlige.length;
+    const ikon = navn => plass.get(navn)?.ikon ?? '🤖';
+    const rot = $('linjene');
+    rot.replaceChildren();
+    for (const h of synlige.slice(-60).reverse()) {
+      const d = el('div', 'linje');
+      d.append(el('span', 'tid', klokke(h.ms)));
+      let hode = '', tekst = '';
+      switch (h.type) {
+        case 'start': hode = `${ikon(h.agent)} ${h.agent} starter`; tekst = h.niva === 0 ? h.tekst : ''; break;
+        case 'tenker': hode = `${ikon(h.agent)} ${h.agent} tenker, runde ${h.runde} (${tall(h.inn)} inn, ${tall(h.ut)} ut)`; break;
+        case 'verktoy': hode = `${ikon(h.agent)} ${h.agent} → ${h.verktoy}${h.feil ? ' (feil)' : ''}`; tekst = h.input || ''; break;
+        case 'oppdrag': hode = `${ikon(h.agent)} ${h.agent} 📜 oppdrag til ${ikon(h.til)} ${h.til}`; tekst = h.tekst; break;
+        case 'svar': hode = `${ikon(h.agent)} ${h.agent} 🎁 svarer ${ikon(h.til)} ${h.til}${h.stoppet ? ' (stoppet: ' + h.stoppet + ')' : ''}`; tekst = h.tekst; break;
+        case 'ferdig': hode = `🎄 Ferdig: ${tall(h.kall)} kall, ${tall(h.inn)} tokens inn, ${tall(h.ut)} ut`; break;
+        default: hode = h.type;
+      }
+      d.append(el('span', h.feil ? 'feil' : '', hode));
+      if (tekst) d.append(el('span', 'tekst', tekst));
+      rot.append(d);
+    }
+  }
+
+  // ---------- Kontrollene ----------
+  function settModus(m) {
+    modus = m;
+    $('live').classList.toggle('på', m === 'live');
+    $('spill').classList.toggle('på', m === 'avspilling');
+    $('spill').textContent = m === 'avspilling' ? '⏸ Pause' : '▶ Spill av';
+    sistStrøm = -1;
+  }
+  $('live').onclick = () => settModus('live');
+  $('spill').onclick = () => {
+    if (modus === 'avspilling') { settModus('manuell'); return; }
+    if (modus !== 'manuell' || t >= slutt()) t = 0;
+    settModus('avspilling');
+  };
+  $('spole').oninput = e => { settModus('manuell'); t = Number(e.target.value); };
+
+  // verkstedet.html#t=40 åpner kjøringen 40 sekunder inn, stoppet der.
+  const hopp = location.hash.match(/^#t=(\d+)/);
+  if (hopp) { settModus('manuell'); t = Number(hopp[1]) * 1000; }
+
+  requestAnimationFrame(tegn);
+</script>
+</body>
+</html>
