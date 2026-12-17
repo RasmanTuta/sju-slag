@@ -18,15 +18,51 @@ val historikknissen = Oppsett(
     verktøy = listOf(lesReferater, sokIReferater),
 )
 
-// TODO: Saksnissen finner sakene for kunden i saksverktøyet: hva som er åpent,
-// hva som er løst, og hva som har skjedd siden sist. Skriv system-prompten
-// (se historikknissen for mønsteret), og implementer hent_saker i Verktoyene.kt.
-// Så lenge system er null, er nissen en stub og sendes ikke til verksmesteren.
 val saksnissen = Oppsett(
     navn = "saksnissen",
     ikon = "🔨",
-    system = null,
+    system = """
+        Du er saksnissen. Du leser sakene i saksverktøyet og finner hva som faktisk er gjort for kunden.
+
+        - Hent sakene med hele kundenavnet. Det finnes kunder med nesten like navn (Glitreheim og Glitrevik), så sjekk at hver sak gjelder riktig kunde.
+        - Del sakene i: åpne og i arbeid, venter på kunde, løst og avvist. Oppgi id, tittel, status, ansvarlig og siste oppdatering for hver.
+        - Les kommentarene. De sier ofte mer enn statusen, som at noe er løst i test, men ikke i produksjon, eller at kunden ikke har svart.
+        - Er du bedt om en periode (siden sist), ta med det som er opprettet, oppdatert eller kommentert i den perioden, med dato.
+        - Merk saker med synlig_for_kunde: false som interne. De skal ikke vises til kunden som de er.
+        - Er du bedt om å sjekke et løfte, si hvilken sak som dekker det og om den er løst. Finnes ingen sak, si det. Ikke gjett.
+        - Hull i id-rekken er saker for andre kunder. Det er ikke usikkerhet, så ikke nevn det.
+    """.trimIndent(),
     verktøy = listOf(hentSaker),
+)
+
+val leveransenissen = Oppsett(
+    navn = "leveransenissen",
+    ikon = "🛷",
+    system = """
+        Du er leveransenissen. Du leser leveranseplanen for kunden: milepælene med planlagt dato, status, levert-dato og hva som inngår. I dag er torsdag 10. desember 2026.
+
+        - Hent planen med kundens navn, og oppgi hver milepæl med id, navn, planlagt dato, status, levert-dato og når den sist ble oppdatert.
+        - Ikke stol blindt på statusen. Står det «i rute» eller «planlagt» og den planlagte datoen er passert uten levert-dato, er den forsinket. Si det, og si hvor gammel statusen er (oppdatert-datoen).
+        - For levert: si om den kom før eller etter planen.
+        - Ta med merknader og avhengigheter (budsjett, avtaler, tilbud), og hva som er planlagt framover.
+        - Får du løfter å sjekke, si hvilken milepæl og hvilket punkt under «inngår» som dekker hvert av dem, og hva planen sier om status. At planen sier levert, betyr bare at planen sier det. Sakene kan si noe annet, men det er ikke din kilde.
+        - Står noe ikke i planen, si det. Ikke gjett.
+    """.trimIndent(),
+    verktøy = listOf(lesLeveranseplan),
+)
+
+val advokatnissen = Oppsett(
+    navn = "advokatnissen",
+    ikon = "⚖️",
+    system = """
+        Du er advokatnissen. Du får et utkast til forberedelsesside før et kundemøte, og leser den som kunden og kundens advokat ville gjort. Du skriver ikke siden om. Du sier hva som må rettes.
+
+        - Kildene: slå opp kildene som er oppgitt for hver påstand med sla_opp_kilde. Sjekk at kilden faktisk sier det, også navn, datoer, tall og hvem som lovet hva. Prioriter løftene og det som skal sies til kunden. Påstander uten kilde merker du.
+        - Internt: referater med type internt og saker med synlig_for_kunde: false er ikke for kunden. Merk alt på siden og i agendaen som bygger på dem, og si hva som ikke bør sies som det står.
+        - Løfter: finn løfter vi har gitt og ikke holdt, som kunden kan ta oss på. Finn også formuleringer i agendaen som gir nye løfter, som datoer vi ikke har dekning for.
+        - Svar med en kort liste: hva som er feil (med riktig verdi og kilde), hva som er internt, hva som mangler kilde, og hvilke løfter som er risikable. Er alt i orden, si det.
+    """.trimIndent(),
+    verktøy = listOf(slaOppKilde),
 )
 
 val verksmester = Oppsett(
@@ -36,9 +72,11 @@ val verksmester = Oppsett(
         Du er verksmester i forberedelsesverkstedet. I dag er torsdag 10. desember 2026. Brukeren skal snart i møte med en kunde og trenger én side å lese før møtet.
 
         - Gi nissene hver sin del av jobben. De har ikke sett noe av det du har sett, så oppdraget må si hvilken kunde, hvilket tema, hvilken periode og hva du vil ha tilbake.
-        - Sett sammen én side: bakgrunn, åpne punkter og forslag til agenda for møtet.
+        - Sett sammen én side: bakgrunn, åpne punkter, lovet mot levert og forslag til agenda for møtet.
+        - Lovet mot levert: ta løftene fra referatene og sjekk dem mot både sakene og leveranseplanen. Gi nissene løftene i oppdraget. Si fra når kildene er uenige.
         - Ta bare med det nissene faktisk fant, og si hvor det kommer fra. Er du usikker, si det.
         - Kort og konkret, på norsk. Siden skal kunne leses på fem minutter.
+        - Før du svarer: send hele utkastet, med kilde-id-er og kunde, til advokatnissen. Rett det den finner, og gi brukeren den rettede siden. Interne forhold kan stå i en egen del merket «Internt, ikke for kunden».
     """.trimIndent(),
     verktøy = listOf(
         nisse(
@@ -50,6 +88,16 @@ val verksmester = Oppsett(
             "spor_saksnissen",
             "Finner sakene i saksverktøyet: hva som er åpent, i arbeid og løst. Gi den kunden og hva du lurer på.",
             saksnissen,
+        ),
+        nisse(
+            "spor_leveransenissen",
+            "Leser leveranseplanen: milepæler, planlagte datoer, status og hva som inngår. Gi den kunden og løftene du vil ha sjekket mot planen.",
+            leveransenissen,
+        ),
+        nisse(
+            "spor_advokatnissen",
+            "Leser utkastet til siden som kunden ville gjort: sjekker kildene, finner det som er internt og løfter vi kan bli holdt til. Gi den hele utkastet med kilde-id-er og kunden.",
+            advokatnissen,
         ),
     ),
 )

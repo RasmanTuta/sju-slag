@@ -104,15 +104,37 @@ val hentSaker = Verktoy(
     {
       "type": "object",
       "properties": {
-        "kunde": { "type": "string", "description": "Kundens navn, f.eks. «Glitreheim Fjernvarme AS»." },
+        "kunde": { "type": "string", "description": "Kundens navn eller en entydig del av det, f.eks. «Glitreheim Fjernvarme AS». Utelat for alle kundene." },
         "status": { "type": "string", "description": "En av: åpen, i arbeid, venter på kunde, løst, avvist." }
       }
     }""",
-    // TODO: Les data/saker.json og returner sakene som passer kunde og status.
-    // Begge er valgfrie. Ukjent status: kast en IllegalArgumentException med de
-    // gyldige verdiene, så modellen kan prøve igjen.
-    kjør = null,
-)
+) { inn ->
+    val alle: List<Map<String, Any?>> = Json.les(DATA.resolve("saker.json"))
+    val kunde = velgKunde(alle.map { it["kunde"] as String }, inn.tekst("kunde"))
+    val status = inn.tekst("status")?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+    if (status != null && status !in SAKSSTATUSER) {
+        throw IllegalArgumentException("Ukjent status «$status». Gyldige verdier: ${SAKSSTATUSER.joinToString(", ")}")
+    }
+    val saker = alle.filter { (kunde == null || it["kunde"] == kunde) && (status == null || it["status"] == status) }
+    saker.ifEmpty { "Ingen saker for ${kunde ?: "noen kunde"}${status?.let { " med status «$it»" } ?: ""}." }
+}
+
+val SAKSSTATUSER = listOf("åpen", "i arbeid", "venter på kunde", "løst", "avvist")
+
+// Finner ett kundenavn fra hele navnet eller en del av det. Treffer delen flere
+// kunder (Glitre: Glitreheim og Glitrevik), er det en feil, ikke en blanding.
+fun velgKunde(kunder: List<String>, kunde: String?): String? {
+    val s = (kunde ?: "").trim().lowercase()
+    if (s.isEmpty()) return null
+    val navn = kunder.distinct()
+    navn.find { it.lowercase() == s }?.let { return it }
+    val treff = navn.filter { it.lowercase().contains(s) }
+    return when (treff.size) {
+        1 -> treff.single()
+        0 -> throw IllegalArgumentException("Fant ingen kunde «$kunde». Kundene er: ${navn.joinToString(", ")}")
+        else -> throw IllegalArgumentException("«$kunde» passer flere kunder: ${treff.joinToString(", ")}. Bruk hele navnet.")
+    }
+}
 
 val lesLeveranseplan = Verktoy(
     navn = "les_leveranseplan",
@@ -127,11 +149,57 @@ val lesLeveranseplan = Verktoy(
         "milepael": { "type": "string", "description": "Id på milepælen, f.eks. M2." }
       }
     }""",
-    // TODO: Les data/leveranseplan.json, som er en liste med én plan per kunde.
-    // Uten kunde: alle planene. Med kunde: planen der kunden matcher (hele navnet
-    // eller en del av det), ellers en IllegalArgumentException med kundene som
-    // finnes. Med milepael: milepælen med den id-en. Uten kunde kan samme id finnes
-    // i flere planer, og da skal feilen be om kunde. Finnes den ikke, en feil med
-    // gyldige id-er.
-    kjør = null,
-)
+) { inn ->
+    val alle: List<Map<String, Any?>> = Json.les(DATA.resolve("leveranseplan.json"))
+    val kunde = velgKunde(alle.map { it["kunde"] as String }, inn.tekst("kunde"))
+    val planer = if (kunde == null) alle else alle.filter { it["kunde"] == kunde }
+    val milepael = inn.tekst("milepael")?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }
+        ?: return@Verktoy if (kunde == null) planer else planer.single()
+
+    @Suppress("UNCHECKED_CAST")
+    fun milepæler(plan: Map<String, Any?>) = plan["milepæler"] as List<Map<String, Any?>>
+    val treff = planer.flatMap { plan ->
+        milepæler(plan).filter { (it["id"] as String).uppercase() == milepael }
+            .map { mapOf("kunde" to plan["kunde"], "prosjekt" to plan["prosjekt"]) + it }
+    }
+    when {
+        treff.size == 1 -> treff.single()
+        treff.size > 1 -> throw IllegalArgumentException(
+            "$milepael finnes i flere planer (${treff.joinToString(", ") { it["kunde"] as String }}). Send med kunde.")
+        else -> throw IllegalArgumentException(
+            "Fant ikke milepælen «$milepael». Milepælene er: " +
+                planer.joinToString("; ") { p -> "${p["kunde"]}: ${milepæler(p).joinToString(", ") { it["id"] as String }}" })
+    }
+}
+
+// Advokatnissens verktøy: slår opp én kilde ordrett, så påstandene på siden kan
+// sjekkes mot det som faktisk står der. Referat- og sak-id-er er unike på tvers
+// av kundene. Milepæler (M1 ...) er nummerert per plan og trenger kunde.
+val slaOppKilde = Verktoy(
+    navn = "sla_opp_kilde",
+    beskrivelse = "Slår opp én kilde ordrett ut fra id-en: et referat (R03), en sak (S-107, FB-4, KV-12) " +
+        "eller en milepæl i leveranseplanen (M4, krever kunde). Referatet viser om det var et kundemøte eller internt, " +
+        "og saken om den er synlig for kunden.",
+    skjema = """
+    {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Id på kilden, f.eks. R03, S-107 eller M4." },
+        "kunde": { "type": "string", "description": "Kundens navn. Må med for milepæler." }
+      },
+      "required": ["id"]
+    }""",
+) { inn ->
+    val id = inn.tekst("id")?.trim()?.uppercase().orEmpty()
+    when {
+        id.isEmpty() -> throw IllegalArgumentException("Si hvilken id du vil slå opp, f.eks. R03, S-107 eller M4.")
+        Regex("""R\d+""").matches(id) -> alleReferater().find { (it["id"] as String).uppercase() == id }
+            ?: throw IllegalArgumentException("Fant ikke referatet $id. Referatene er ${alleReferater().map { it["id"] as String }.sorted().joinToString(", ")}.")
+        Regex("""M\d+""").matches(id) -> {
+            if (inn.tekst("kunde").isNullOrBlank()) throw IllegalArgumentException("Milepæler er nummerert per plan. Send med kunde.")
+            lesLeveranseplan.kjør!!(Inndata(mapOf("kunde" to inn.tekst("kunde"), "milepael" to id)))
+        }
+        else -> Json.les<List<Map<String, Any?>>>(DATA.resolve("saker.json")).find { (it["id"] as String).uppercase() == id }
+            ?: throw IllegalArgumentException("Fant ingen kilde med id «$id». Referater er R01, R02 ..., saker S-101, FB-1, KV-1 ..., milepæler M1, M2 ...")
+    }
+}
