@@ -63,6 +63,7 @@ val advokatnissen = Oppsett(
         - Løfter: finn løfter vi har gitt og ikke holdt, som kunden kan ta oss på. Finn også formuleringer i agendaen som gir nye løfter, som datoer vi ikke har dekning for.
         - De tre vanskeligste spørsmålene: skriv de tre spørsmålene kunden mest sannsynlig stiller og som er vanskeligst å svare på, ut fra det kunden selv har hørt i kundemøtene og det som faktisk er levert. For hvert spørsmål: hvorfor det er vanskelig, et ærlig svar vi kan gi, og kildene (id og dato).
         - Svar med en kort liste: hva som er feil (med riktig verdi og kilde), hva som er internt, hva som mangler kilde, hvilke løfter som er risikable, og de tre spørsmålene. Er alt i orden, si det.
+        - Hold svaret under 800 ord. Ikke gjengi utkastet, og ikke skriv siden om. Én linje per funn, med id og dato. Sitér bare den setningen i kilden som avgjør. Begynn med de tre spørsmålene, så verksmesteren får dem selv om svaret blir langt.
     """.trimIndent(),
     verktøy = listOf(slaOppKilde),
 )
