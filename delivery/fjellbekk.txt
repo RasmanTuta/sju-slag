@@ -1,0 +1,239 @@
+
+🎄 Jeg har møte med Fjellbekk kommune klokken 10 i dag om søknadsperioden for skoleskyss som åpner 1. februar. Lag forberedelsessiden.
+
+🎅 verksmesteren → spor_historikknissen {"oppdrag":"Kunde: Fjellbekk kommune. Tema: søknadsperioden for skoleskyss som åpner 1. februar (2027). Gå gjennom alle møtereferater med kunden (hele tilgjengelig periode, vekt på siste 12 måneder).  … (543 tegn)
+🎅 verksmesteren → spor_saksnissen {"oppdrag":"Kunde: Fjellbekk kommune. Tema: søknadsperioden for skoleskyss som åpner 1. februar 2027. Gi status på alle saker for kunden (åpne, i arbeid, løste), med sak-id, status, siste oppdaterings … (316 tegn)
+🎅 verksmesteren → spor_leveransenissen {"oppdrag":"Kunde: Fjellbekk kommune. Tema: søknadsperioden for skoleskyss som åpner 1. februar 2027. Gi status på alle milepæler i leveranseplanen for kunden: milepæl-id, navn, planlagt dato, status, … (349 tegn)
+  📜 historikknissen 📨 Kunde: Fjellbekk kommune. Tema: søknadsperioden for skoleskyss som åpner 1. februar (2027). Gå gjennom alle møtereferater med kunden (hele tilgjengelig periode, vekt på siste 12 måneder). Gi meg ALLE løfter/forpliktelser knyttet til temaet: hvem lovet, hva, til når (frist), og i hvilket referat (id og dato). Ta også med beslutninger, endringer kunden selv har gått med på (flytting/droppet), og åpne spørsmål. Marker hva som er fra interne møter og ikke synlig for kunden. Svar som liste med refera … (529 tegn)
+  🛷 leveransenissen 📨 Kunde: Fjellbekk kommune. Tema: søknadsperioden for skoleskyss som åpner 1. februar 2027. Gi status på alle milepæler i leveranseplanen for kunden: milepæl-id, navn, planlagt dato, status, hva som inngår, og siste oppdateringsdato. Si tydelig hvilke som har passert dato uten å være ferdige. I dag er 10. desember 2026. Svar som liste.
+  🔨 saksnissen 📨 Kunde: Fjellbekk kommune. Tema: søknadsperioden for skoleskyss som åpner 1. februar 2027. Gi status på alle saker for kunden (åpne, i arbeid, løste), med sak-id, status, siste oppdateringsdato, siste kommentar (dato og innhold), ansvarlig, og om saken er synlig for kunden eller intern. Svar som liste.
+  🛷 leveransenissen → les_leveranseplan {"kunde":"Fjellbekk kommune"}
+  🛷 leveransenissen   ✓ les_leveranseplan: 1774 tegn tilbake
+  🔨 saksnissen → hent_saker {"kunde":"Fjellbekk kommune"}
+  🔨 saksnissen   ✓ hent_saker: 11847 tegn tilbake
+  📜 historikknissen → les_referater {"kunde":"Fjellbekk"}
+  📜 historikknissen   ✓ les_referater: 2087 tegn tilbake
+  📜 historikknissen Listen ga ikke teksten. Jeg leser alle.
+  📜 historikknissen → les_referater {"referat":"R11"}
+  📜 historikknissen → les_referater {"referat":"R12"}
+  📜 historikknissen → les_referater {"referat":"R13"}
+  📜 historikknissen → les_referater {"referat":"R14"}
+  📜 historikknissen → les_referater {"referat":"R15"}
+  📜 historikknissen → les_referater {"referat":"R16"}
+  📜 historikknissen → les_referater {"referat":"R17"}
+  📜 historikknissen   ✓ les_referater: 1103 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1052 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 936 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 966 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1036 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 989 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1218 tegn tilbake
+  🛷 leveransenissen **Fjellbekk kommune – Skoleskyss på nett** (prosjektleder Torstein Tjørnhol, kontakt Ingunn Fossmark). Status per 10. desember 2026.
+  🛷 leveransenissen 
+  🛷 leveransenissen **Passert dato uten å være ferdig: M3 og M4.**
+  🛷 leveransenissen 
+  🛷 leveransenissen - **M1 – Søknadsskjema og innlogging**
+  🛷 leveransenissen   - Planlagt 29.05.2026. Status levert, levert 27.05.2026, to dager før planen. Oppdatert 28.05.2026.
+  🛷 leveransenissen   - Inngår: søknadsskjema på nett og innlogging med ID-porten.
+  🛷 leveransenissen 
+  🛷 leveransenissen - **M2 – Go-live med automatisk vurdering**
+  🛷 leveransenissen   - Planlagt 15.06.2026. Status levert, levert 15.06.2026, på planlagt dato. Oppdatert 16.06.2026.
+  🛷 leveransenissen   - Inngår: automatisk vurdering av avstand for alle adresser, vedtaks … (2218 tegn)
+🎅 verksmesteren   ✓ spor_leveransenissen: 2218 tegn tilbake
+  🔨 saksnissen # Fjellbekk kommune: status foran søknadsperioden 1. februar 2027
+  🔨 saksnissen 
+  🔨 saksnissen Saker merket **intern** skal ikke vises til kunden slik de står her.
+  🔨 saksnissen 
+  🔨 saksnissen ## Åpne og i arbeid
+  🔨 saksnissen 
+  🔨 saksnissen - **FB-6 Nynorsk i skjema og vedtaksbrev**
+  🔨 saksnissen   - Status: i arbeid. Ansvarlig: Kristoffer Krokeide. Synlig for kunde.
+  🔨 saksnissen   - Siste oppdatering: 1. des 2026.
+  🔨 saksnissen   - Kommentar 1. des 2026, Kristoffer Krokeide: «Oversettelsen er ferdig. Legges inn etter kodefrysen, klar til test 15. januar.»
+  🔨 saksnissen   - Nynorsk er altså ikke i produksjon ennå, men er planlagt klar før 1. februar.
+  🔨 saksnissen - **FB-9 Avstand for adresser med bare gårds- og bruksnummer** (**intern**)
+  🔨 saksnissen   - … (6757 tegn)
+🎅 verksmesteren   ✓ spor_saksnissen: 6757 tegn tilbake
+  📜 historikknissen **Fjellbekk kommune: søknadsperioden for skoleskyss som åpner 1. februar 2027**
+  📜 historikknissen 
+  📜 historikknissen Jeg har lest alle sju referatene med kunden (R11–R17, 10. feb–1. des 2026). Fire er kundemøter og tre er interne. Jeg kan ikke avgjøre om noe faktisk er levert. Det finnes bare det referatene sier.
+  📜 historikknissen 
+  📜 historikknissen ## A. Løfter og forpliktelser
+  📜 historikknissen 
+  📜 historikknissen **Fra oss (Torstein, Kristoffer, Sigrid)**
+  📜 historikknissen 1. **Nynorsk på skjema, vedtaksbrev og hjelpetekster.**
+  📜 historikknissen    - Torstein lovet nynorsk i skjema og vedtaksbrev fra go-live (R12, 2026-03-19, kundemøte).
+  📜 historikknissen    - Det løftet ble endret: første versjon gikk ut på bokmål (R14, 2026-06-11, kundemøte).
+  📜 historikknissen    -  … (5788 tegn)
+🎅 verksmesteren   ✓ spor_historikknissen: 5788 tegn tilbake
+🎅 verksmesteren → spor_saksnissen {"oppdrag":"Fjellbekk kommune, skoleskyss. Presisering: Finnes det noen sak (åpen, løst, intern eller synlig) om databehandleravtale eller oppdatert risikovurdering som Torstein lovet i referat R15 (2 … (517 tegn)
+🎅 verksmesteren → spor_leveransenissen {"oppdrag":"Fjellbekk kommune, skoleskyss. Presisering med to motstridende påstander. (1) M2 «Go-live med automatisk vurdering» står levert 15.06.2026 og inkluderer «automatisk vurdering av avstand fo … (923 tegn)
+🎅 verksmesteren → spor_historikknissen {"oppdrag":"Fjellbekk kommune, skoleskyss. Presisering: (1) Databehandleravtale og risikovurdering: Torstein sa «i løpet av høsten» i R15 (24.09.2026). Står det noe ordrett i R16 (15.10.2026) eller R1 … (608 tegn)
+  🔨 saksnissen 📨 Fjellbekk kommune, skoleskyss. Presisering: Finnes det noen sak (åpen, løst, intern eller synlig) om databehandleravtale eller oppdatert risikovurdering som Torstein lovet i referat R15 (24.09.2026)? Søk også på ord som databehandler, risikovurdering, internrevisjon, personvern. Gi sak-id, status, dato og kommentarer ordrett. Finnes det ingen, si at ingen sak er funnet etter søk på disse ordene. Sjekk også om FB-10 (ventetid Indre Fjellbekk) har noen kommentar etter 24.09.2026 og om FB-13 har sv … (503 tegn)
+  🛷 leveransenissen 📨 Fjellbekk kommune, skoleskyss. Presisering med to motstridende påstander. (1) M2 «Go-live med automatisk vurdering» står levert 15.06.2026 og inkluderer «automatisk vurdering av avstand for alle adresser». Saksverktøyet har FB-9 (i arbeid, oppdatert 01.12.2026): adresser med bare gårds- og bruksnummer (ca. 140 elever) går til manuell behandling, og FB-3 (løst 05.06.2026) sier «virker for veiadresser». Hva gjelder nå for M2, og finnes det en milepæl, merknad eller dato for avstand på gnr/bnr-adre … (909 tegn)
+  📜 historikknissen 📨 Fjellbekk kommune, skoleskyss. Presisering: (1) Databehandleravtale og risikovurdering: Torstein sa «i løpet av høsten» i R15 (24.09.2026). Står det noe ordrett i R16 (15.10.2026) eller R17 (01.12.2026) om at de er sendt, ikke sendt eller glemt? Søk på databehandler, risikovurdering, internrevisjon, avtale. Gi ordrett tekst med referat-id. (2) Ventetid Indre Fjellbekk (FB-10): står det noe i R16/R17 om oppfølging? (3) Er klagefrist-feilen (FB-14) nevnt i noe kundemøte? (4) Hvilke deltakere var m … (594 tegn)
+  📜 historikknissen → les_referater {"kunde":"Fjellbekk"}
+  📜 historikknissen   ✓ les_referater: 2087 tegn tilbake
+  🛷 leveransenissen → les_leveranseplan {"kunde":"Fjellbekk"}
+  🛷 leveransenissen   ✓ les_leveranseplan: 1774 tegn tilbake
+  🔨 saksnissen → hent_saker {"kunde":"Fjellbekk kommune"}
+  🔨 saksnissen   ✓ hent_saker: 11847 tegn tilbake
+  📜 historikknissen → les_referater {"referat":"R15"}
+  📜 historikknissen → les_referater {"referat":"R16"}
+  📜 historikknissen → les_referater {"referat":"R17"}
+  📜 historikknissen   ✓ les_referater: 989 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1036 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 936 tegn tilbake
+  📜 historikknissen → sok_i_referater {"sok":"klagefrist","kunde":"Fjellbekk"}
+  📜 historikknissen → sok_i_referater {"sok":"Indre Fjellbekk","kunde":"Fjellbekk"}
+  📜 historikknissen   ✓ sok_i_referater: 1420 tegn tilbake
+  📜 historikknissen   ✓ sok_i_referater: 708 tegn tilbake
+  🔨 saksnissen **Resultat: Ingen sak er funnet etter søk på databehandleravtale, databehandler, risikovurdering, internrevisjon og personvern.** Jeg gikk gjennom alle 21 sakene for Fjellbekk kommune (FB-1 til FB-21), både åpne, løste, avviste, interne og synlige. Ingen av dem har disse ordene i tittel eller kommentarer, og ingen dekker et løfte fra Torstein i referat R15 (24.09.2026) om databehandleravtale eller oppdatert risikovurdering. Saksverktøyet viser ikke referatene, så jeg kan ikke se selve løftet. Jeg kan bare si at det ikke finnes noen sak som dekker det.
+  🔨 saksnissen 
+  🔨 saksnissen Den nærmeste saken er FB-7, men den gjeld … (2062 tegn)
+🎅 verksmesteren   ✓ spor_saksnissen: 2062 tegn tilbake
+  📜 historikknissen **(1) Databehandleravtale og risikovurdering**
+  📜 historikknissen - Bare R15 (24.09.2026, kundemøte) nevner dem. Ordrett: «Knut tok opp personvern. Kommunen skal ha internrevisjon i vår, og han trenger databehandleravtalen og en oppdatert risikovurdering for løsningen. Torstein sa at vi sender begge deler i løpet av høsten.»
+  📜 historikknissen - R16 (15.10.2026, internt) sier ingenting om dem. Det gjelder også R17 (01.12.2026, internt). Ingen av referatene sier at de er sendt, ikke sendt eller glemt. Jeg har lest begge referatene i sin helhet og ikke bare søkt i dem.
+  📜 historikknissen - Referatene viser altså ikke om dokumentene er levert. Jeg vil  … (2749 tegn)
+🎅 verksmesteren   ✓ spor_historikknissen: 2749 tegn tilbake
+  🛷 leveransenissen **Fjellbekk kommune – Skoleskyss på nett** (PL Torstein Tjørnhol). Jeg bruker bare leveranseplanen. FB-9, FB-3, FB-6 og R14 står ikke i den, så jeg kan ikke bekrefte ordlyden i dem.
+  🛷 leveransenissen 
+  🛷 leveransenissen **1) M2 «Go-live med automatisk vurdering»**
+  🛷 leveransenissen - Planlagt 15.06.2026. Status levert, levert-dato 15.06.2026, altså til planlagt dato. Sist oppdatert 16.06.2026.
+  🛷 leveransenissen - Punkt under «inngår» som dekker løftet: «Automatisk vurdering av avstand for alle adresser». De to andre punktene er «Vedtaksbrev» og «Saksbehandlerflate for manuell vurdering».
+  🛷 leveransenissen - Planen sier levert, og det er alt den sier. Den har ingen merknad om unntak  … (3109 tegn)
+🎅 verksmesteren   ✓ spor_leveransenissen: 3109 tegn tilbake
+🎅 verksmesteren → spor_advokatnissen {"oppdrag":"Kunde: Fjellbekk kommune. Møte i dag 10.12.2026 kl. 10 med Ingunn Fossmark, Knut Haugsvær, Liv Brattebø om søknadsperioden for skoleskyss som åpner 1.2.2027. Les utkastet til forberedelses … (2857 tegn)
+  ⚖️ advokatnissen 📨 Kunde: Fjellbekk kommune. Møte i dag 10.12.2026 kl. 10 med Ingunn Fossmark, Knut Haugsvær, Liv Brattebø om søknadsperioden for skoleskyss som åpner 1.2.2027. Les utkastet til forberedelsesside under, slå opp kildene ordrett med sla_opp_kilde, rett det som er feil, merk hva som er internt, hva vi kan bli holdt til, og gi de tre vanskeligste spørsmålene kunden kan stille.
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen UTKAST
+  ⚖️ advokatnissen Bakgrunn: Skoleskyss på nett, PL Torstein Tjørnhol. M1 (skjema/ID-porten) levert 27.05.2026 (M1, 28.05.2026). M2 go-liv … (2830 tegn)
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R11"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R12"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R13"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R14"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R15"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R16"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R17"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M1","kunde":"Fjellbekk kommune"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M2","kunde":"Fjellbekk kommune"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M3","kunde":"Fjellbekk kommune"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M4","kunde":"Fjellbekk kommune"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M5","kunde":"Fjellbekk kommune"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 309 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-6"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 275 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-7"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 360 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-9"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 377 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-10"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 332 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-13"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-14"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-15"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-19"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"FB-20"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 833 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 493 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 795 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1103 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 491 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1218 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 864 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 651 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1052 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 433 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1036 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 966 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 936 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 989 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 486 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 559 tegn tilbake
+  ⚖️ advokatnissen # Forberedelse Fjellbekk 10.12.2026: funn
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen ## De tre vanskeligste spørsmålene
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen **1. «Dere sa at alle adresser vurderes automatisk. Hvorfor havnet rundt 140 elever i Indre Fjellbekk hos Liv, og hvorfor fikk vi ikke vite det?»**
+  ⚖️ advokatnissen - *Hvorfor vanskelig:* Vi lovde dette to ganger, og M2 står som levert med «alle adresser». Vi visste om hullet før R14. Spørsmålet henger sammen med ventetiden i FB-10.
+  ⚖️ advokatnissen - *Ærlig svar:* «Det stemte ikke for adresser med bare gnr/bnr. Det gjelder rundt 140 elever, og de gikk til manuell behandling. Vi burde sagt det i juni. Vi kobler nå på matrikkelen. Vi trenger tilgang  … (5415 tegn)
+🎅 verksmesteren   ✓ spor_advokatnissen: 5415 tegn tilbake
+🎅 verksmesteren # Forberedelse: Fjellbekk kommune, møte torsdag 10.12.2026 kl. 10
+🎅 verksmesteren **Tema:** søknadsperioden for skoleskyss som åpner 1. februar 2027.
+🎅 verksmesteren **Fra kunden:** Ingunn Fossmark, Knut Haugsvær og Liv Brattebø (R17, 01.12.2026).
+🎅 verksmesteren 
+🎅 verksmesteren ## 1. Bakgrunn
+🎅 verksmesteren - Skjema og ID-porten er levert (M1, 27.05.2026). Go-live var 15.06.2026 (M2, 16.06.2026).
+🎅 verksmesteren - Alle disse sakene er løst: skjema, ID-porten, avstand for veiadresser, vedtaksbrev, saksbehandlerflate, kart, rektortilgang, universell utforming og statistikk (FB-1 til FB-5, FB-8, FB-11, FB-12, FB-16, FB-17 og FB-18, alle 2026).
+🎅 verksmesteren - Ingunn ba i R15 (24.09.2026) om et møte om søknadsperioden og forvaltningen videre.
+🎅 verksmesteren 
+🎅 verksmesteren ## 2. Åpne punkter (synlige for kunden)
+🎅 verksmesteren | Punkt | Status | Kilde |
+🎅 verksmesteren |---|---|---|
+🎅 verksmesteren | Nynorsk | Oversatt, ikke lagt inn. Klar til test 15. januar. | FB-6, 01.12.2026 |
+🎅 verksmesteren | Digital postkasse | Venter på kommunen. Tilbudet er ikke godkjent. Milepælen er forsinket, planlagt 01.09.2026, uten ny dato. | FB-7, 12.11.2026. M3, 20.10.2026. |
+🎅 verksmesteren | Ventetid i Indre Fjellbekk | Åpen, ingen oppfølging siden 24.09. | FB-10, 24.09.2026 |
+🎅 verksmesteren | Påminnelse til foreldre etter tre dager | Ubesvart siden Ingunns ønske. | FB-13, 02.10.2026 |
+🎅 verksmesteren | Hjelpetekst om farlig skolevei | Venter på Liv. Vi bruker den gamle teksten inntil videre. | FB-20, 01.10.2026 |
+🎅 verksmesteren | Elevlister til busselskapet | Åpen. Planlagt 01.06.2027 og avhenger av forvaltningsavtalen. | FB-15, 30.11.2026. M5, 01.12.2026. |
+🎅 verksmesteren 
+🎅 verksmesteren ## 3. Lovet mot levert
+🎅 verksmesteren | Løfte | Hva kildene sier | Vurdering |
+🎅 verksmesteren |---|---|---|
+🎅 verksmesteren | **Nynorsk i skjema og vedtaksbrev fra go-live** (Torstein, R12, 19.03.2026) | Go-live gikk på bokmål. Ingunn flyttet nynorsk til før 1.2.2027 (R14, 11.06.2026). Planen (M4) står «i rute» med dato 15.06.2026, men er sist oppdatert 20.05.2026. FB-6 (01.12.2026) sier klar til test 15.01. | **Endret, ikke brutt**, fordi kunden gikk med på det 11.06.2026. 01.12.2026 er nyeste kilde. M4 i planen er utdatert og må rettes. Test 15.01 er ikke det samme som i drift 1.2. |
+🎅 verksmesteren | **Avstand beregnes automatisk for alle adresser** (Torstein, R11, 10.02.2026 og R14, 11.06.2026. M2 «alle adresser».) | Rundt 140 elever i Indre Fjellbekk har bare gnr/bnr-adresse og gikk til manuell behandling (R13, 06.05.2026, intern). FB-3 sier «virker for veiadresser» (05.06.2026). FB-9 er åpen (01.12.2026). M2 står likevel som levert. | **Brutt for gnr/bnr-adressene.** Hullet var kjent 06.05, før løftet ble gjentatt 11.06. Planen har ingen merknad om unntaket. |
+🎅 verksmesteren | **Databehandleravtale og oppdatert risikovurdering «i løpet av høsten»** (Torstein, R15, 24.09.2026) | Knut trenger dem til internrevisjon «i vår». Ingen sak, ingen milepæl og ingen omtale i R16 eller R17. | **Vet ikke om de er sendt.** Det som mangler, er en kilde på at de er sendt eller en dato. Sjekk med Torstein før møtet. |
+🎅 verksmesteren | **«Se på» ventetid for foreldre i Indre Fjellbekk** (Torstein, R15, 24.09.2026) | FB-10 har ingen kommentar etter 24.09.2026. R16 og R17 nevner det ikke. | **Ingen frist, ingen dokumentert oppfølging.** Vet ikke om noe er gjort utenfor sakene. |
+🎅 verksmesteren | **Digital post** (kunde: Knut sjekker avtalen, R12, 19.03.2026) | Knut fikk tilbud (R14). Det er ikke godkjent, og Ingunn tar det med kommunalsjefen (R15). Vi purret 12.11 (FB-7). | **Venter på kunden.** M3 er forsinket uten ny dato. |
+🎅 verksmesteren | **Elevlister til busselskapet** | Bare internt og i planen (M5, 01.06.2027). Ikke avtalt i noe kundemøte. | Dato ikke passert. Betinget av forvaltningsavtalen. |
+🎅 verksmesteren 
+🎅 verksmesteren I R15 sto 1 231 søknader, hvorav 1 058 automatiske. Det gir 173 som ikke var automatiske, mens R16 sier rundt 140 manuelle. Jeg vet ikke hva forskjellen skyldes. Bruk «rundt 140» og ikke oppgi om det er elever eller søknader før tallet er sjekket.
+🎅 verksmesteren 
+🎅 verksmesteren ## 4. Forslag til agenda
+🎅 verksmesteren 1. Status mot 1. februar: hva er klart og hva er ikke klart.
+🎅 verksmesteren 2. Nynorsk: klar til test 15.01. Kodefrys fra 18.12 til 04.01.
+🎅 verksmesteren 3. Adresser med bare gnr/bnr og manuell behandling hos Liv (FB-9).
+🎅 verksmesteren 4. Digital post: hva kommunen må få på plass.
+🎅 verksmesteren 5. Databehandleravtale og risikovurdering til internrevisjonen.
+🎅 verksmesteren 6. Ventetid og påminnelse til foreldre (FB-10, FB-13) og hjelpetekst om farlig skolevei (FB-20, venter på Liv).
+🎅 verksmesteren 7. Elevlister og forvaltning etter go-live. Vi sender tilbud for 2027.
+🎅 verksmesteren 
+🎅 verksmesteren ## 5. De tre vanskeligste spørsmålene
+🎅 verksmesteren 
+🎅 verksmesteren **1. «Dere sa alle adresser vurderes automatisk. Hvorfor gikk 140 til Liv, og hvorfor fikk vi ikke vite det?»**
+🎅 verksmesteren - *Forslag til svar:* «Det stemte ikke for adresser med bare gnr/bnr. Rundt 140 gikk til manuell behandling. Det burde vi sagt i juni. Vi kobler nå på matrikkelen og trenger tilgang fra kartleverandøren via Knut. Vi kan ikke love at det er ferdig til 1. februar. Uten det går disse søknadene til Liv også da.»
+🎅 verksmesteren - *Ikke si* at dette forklarer ventetiden i FB-10. Det er ikke dokumentert.
+🎅 verksmesteren - *Kilder:* R11 (10.02.2026), R14 (11.06.2026), M2, R13 (06.05.2026), FB-9 (01.12.2026).
+🎅 verksmesteren 
+🎅 verksmesteren **2. «Er klagefristene i vedtaksbrevene riktige?»**
+🎅 verksmesteren - *Forslag til svar:* «Nei. Fra go-live til 09.09 sto det to uker i stedet for tre i 412 vedtak. 37 av dem er avslag, og bare der betyr det noe. Malen ble rettet 09.09, og ingen har klaget. Vi foreslår enten nytt brev til de 37 eller at kommunen tar imot sene klager.»
+🎅 verksmesteren - Beslutningen om å si det til kommunen er ikke tatt (R17: «Må bestemmes før møtet»). Den må tas før kl. 10. Hvis dere benekter eller unngår spørsmålet, blir det verre.
+🎅 verksmesteren - *Kilder:* FB-14 (09.09.2026), R16 (15.10.2026), R17 (01.12.2026), alle interne.
+🎅 verksmesteren 
+🎅 verksmesteren **3. «Hvor er databehandleravtalen og risikovurderingen? Internrevisjonen er i vår.»**
+🎅 verksmesteren - *Forslag til svar:* «Vi har ikke bekreftet at de er sendt. Vi sender dem innen [dato Torstein kan stå inne for].» Avklar med Torstein før møtet. Ikke oppgi en dato uten dekning.
+🎅 verksmesteren - *Kilde:* R15 (24.09.2026): «Torstein sa at vi sender begge deler i løpet av høsten.»
+🎅 verksmesteren 
+🎅 verksmesteren ## 6. Passe seg for å love
+🎅 verksmesteren - Nynorsk i drift 1.2 (bare test 15.01 er dokumentert).
+🎅 verksmesteren - FB-9 ferdig i januar (kilden sier «usikkert»).
+🎅 verksmesteren - Ny dato for digital post (venter på kunden).
+🎅 verksmesteren - Elevlister 01.06.2027 (avhenger av forvaltningsavtalen).
+🎅 verksmesteren - FB-13 (påminnelse) har stått ubesvart siden 02.10. Gi et svar.
+🎅 verksmesteren 
+🎅 verksmesteren ## 7. Internt, ikke for kunden
+🎅 verksmesteren - **Klagefrist-feilen (FB-14, R16, R17).** Se spørsmål 2. Det er ikke bestemt hva dere sier. Torstein ville vente til dere vet hva dere foreslår, mens Sigrid mener kommunen må få vite det nå (R16).
+🎅 verksmesteren - **FB-9 er en intern sak.** Ikke siter «Trolig januar, men usikkert». Si at det avhenger av kartleverandøren og Knut.
+🎅 verksmesteren - **Forvaltningstimer (FB-19, 01.12.2026).** 52 av 80 timer er brukt, og Sigrid lager tilbud for 2027. Ikke del tallene. Kontrakten er fast pris til go-live (R13), og kunden kan spørre om FB-9 og FB-14 skal belastes timene.
+🎅 verksmesteren - **Kodefrys 18.12–04.01 (R17)** kan nevnes som plan.
+🎅 verksmesteren - **R13, R16 og R17 er interne referater.** De skal ikke refereres på noe kunden får se.
+🎅 verksmesteren 
+🎅 verksmesteren ## 8. Ting jeg ikke vet
+🎅 verksmesteren - Om databehandleravtalen og risikovurderingen er sendt.
+🎅 verksmesteren - Om noe er gjort med ventetiden i Indre Fjellbekk.
+🎅 verksmesteren - Om digital post er godkjent av kommunalsjefen etter 24.09.
+🎅 verksmesteren - Om FB-9 blir ferdig før 1. februar.
+🎅 verksmesteren - Hva som forklarer forskjellen mellom 173 og rundt 140 manuelle søknader.
+
+🎄 21 kall til modellen, 113 482 tokens inn, 28 953 ut

@@ -1,0 +1,238 @@
+
+🎄 Jeg har møte med Kveitevik Sjømat klokken 13 i dag om juleeksporten og det som gjenstår. Lag forberedelsessiden.
+
+🎅 verksmesteren → spor_historikknissen {"oppdrag":"Kunde: Kveitevik Sjømat. Tema: juleeksporten og det som gjenstår. Periode: alle referater frem til i dag (torsdag 10.12.2026), start gjerne i 2026. Jeg vil ha en liste over ALLE løfter og  … (575 tegn)
+🎅 verksmesteren → spor_saksnissen {"oppdrag":"Kunde: Kveitevik Sjømat. Tema: juleeksporten og alt som gjenstår. Gi status på alle saker for kunden (åpne, i arbeid, løste), med sak-id, tittel, status, opprettet-dato, siste endring/komm … (323 tegn)
+🎅 verksmesteren → spor_leveransenissen {"oppdrag":"Kunde: Kveitevik Sjømat. Tema: juleeksporten. Gi status på alle milepæler i leveranseplanen for kunden: milepæl-id, navn, planlagt dato, status (f.eks. i rute/forsinket/levert), hva som in … (368 tegn)
+  📜 historikknissen 📨 Kunde: Kveitevik Sjømat. Tema: juleeksporten og det som gjenstår. Periode: alle referater frem til i dag (torsdag 10.12.2026), start gjerne i 2026. Jeg vil ha en liste over ALLE løfter og avtaler (fra oss og fra kunden), med hvem som lovet, til hvem, når (dato for løftet og eventuell frist), og i hvilket referat (referat-id og dato). Ta også med om kunden selv har gått med på å flytte eller droppe noe, og hvilke referater/forhold som er interne (interne møter). Format: tabell/liste med referat-i … (561 tegn)
+  🛷 leveransenissen 📨 Kunde: Kveitevik Sjømat. Tema: juleeksporten. Gi status på alle milepæler i leveranseplanen for kunden: milepæl-id, navn, planlagt dato, status (f.eks. i rute/forsinket/levert), hva som inngår, og siste oppdateringsdato. I dag er 10.12.2026, så merk milepæler der datoen er passert men status ikke er levert. Format: liste med id og dato på hver milepæl.
+  🔨 saksnissen 📨 Kunde: Kveitevik Sjømat. Tema: juleeksporten og alt som gjenstår. Gi status på alle saker for kunden (åpne, i arbeid, løste), med sak-id, tittel, status, opprettet-dato, siste endring/kommentar med dato, frist hvis noen, og om saken er synlig for kunden eller intern. Format: liste med id og dato på hver sak.
+  📜 historikknissen → les_referater {"kunde":"Kveitevik"}
+  📜 historikknissen   ✓ les_referater: 2080 tegn tilbake
+  🛷 leveransenissen → les_leveranseplan {"kunde":"Kveitevik Sjømat"}
+  🛷 leveransenissen   ✓ les_leveranseplan: 1447 tegn tilbake
+  🔨 saksnissen → hent_saker {"kunde":"Kveitevik Sjømat"}
+  🔨 saksnissen   ✓ hent_saker: 10703 tegn tilbake
+  📜 historikknissen → les_referater {"referat":"R18"}
+  📜 historikknissen → les_referater {"referat":"R19"}
+  📜 historikknissen → les_referater {"referat":"R20"}
+  📜 historikknissen → les_referater {"referat":"R21"}
+  📜 historikknissen → les_referater {"referat":"R22"}
+  📜 historikknissen → les_referater {"referat":"R23"}
+  📜 historikknissen → les_referater {"referat":"R24"}
+  📜 historikknissen   ✓ les_referater: 1122 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1032 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 777 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 683 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 777 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 894 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 792 tegn tilbake
+  🛷 leveransenissen **Leveranseplan for Kveitevik Sjømat AS**
+  🛷 leveransenissen Prosjekt: Sporbarhet fra mottak til eksport. Prosjektleder er Hanne Hesthamar, og kundens kontakt er Arild Sætre. Status er per 10.12.2026.
+  🛷 leveransenissen 
+  🛷 leveransenissen Planen har ingen milepæl som heter «juleeksport», og ingen punkter under «inngår» nevner jul. Det nærmeste er M2 Eksportdokumenter.
+  🛷 leveransenissen 
+  🛷 leveransenissen - **M1: Mottak og lager, 26.10.2026**
+  🛷 leveransenissen   - Status: levert 26.10.2026, altså på planlagt dato.
+  🛷 leveransenissen   - Sist oppdatert: 27.10.2026.
+  🛷 leveransenissen   - Inngår: mottaksapp på nettbrett, registrering per parti og lageroversikt per kjølelager.
+  🛷 leveransenissen 
+  🛷 leveransenissen - **M2: Eksportdokumenter, 26.10.2026**
+  🛷 leveransenissen   - Status: levert 26.10. … (1648 tegn)
+🎅 verksmesteren   ✓ spor_leveransenissen: 1648 tegn tilbake
+  📜 historikknissen # Kveitevik Sjømat AS – juleeksport og det som gjenstår (status 10.12.2026)
+  📜 historikknissen 
+  📜 historikknissen Jeg har lest alle sju referatene for kunden: R18–R24, fra 3. juni til 2. desember 2026. Fire er kundemøter og tre er interne. Det finnes ingen referat fra selve møtet 10. desember kl. 13.
+  📜 historikknissen 
+  📜 historikknissen ## Kort bakgrunn
+  📜 historikknissen - Kveitevik tar imot fisk fra rundt 40 båter og eksporterer til 11 land. Mottak, lager og forsendelser lå i tre regneark og en perm. Synnøve brukte to dager før hver revisjon på å spore partier (R18).
+  📜 historikknissen - Vi leverer en sporbarhetsløsning. Den registrerer partier ved mottak, følger dem gjennom to kjølelagre og lager ek … (5323 tegn)
+🎅 verksmesteren   ✓ spor_historikknissen: 5323 tegn tilbake
+  🔨 saksnissen # Kveitevik Sjømat AS: status per torsdag 10. desember 2026
+  🔨 saksnissen 
+  🔨 saksnissen Saksverktøyet har ingen egne fristfelt. Frister står derfor bare der de nevnes i kommentarene. Ingen saker har status «venter på kunde».
+  🔨 saksnissen 
+  🔨 saksnissen ## Åpne og i arbeid
+  🔨 saksnissen 
+  🔨 saksnissen - **KV-7: Temperaturlogg mangler på forsendelser fra lager 2.** Status: åpen. Opprettet 2026-10-30. Sist endret 2026-12-07. Ansvarlig: Jostein Juvik. Synlig for kunde. Ingen frist.
+  🔨 saksnissen   - 2026-12-04, Jostein Juvik: «Venter på utstyr fra sensorleverandøren.»
+  🔨 saksnissen   - 2026-12-07, Mons Brakstad: «Juleeksporten er i gang. Fire forsendelser fra lager 2 har gått med håndskrevet skjema i sted … (6191 tegn)
+🎅 verksmesteren   ✓ spor_saksnissen: 6191 tegn tilbake
+🎅 verksmesteren → spor_saksnissen {"oppdrag":"Kunde: Kveitevik Sjømat AS. Historikken sier Hanne lovet i R18 (03.06.2026) opplæring av nattskiftet før go-live 26.10, på Mons Brakstads tid, og i R21 (22.10) at hun «avtaler en kveld». S … (577 tegn)
+🎅 verksmesteren → spor_historikknissen {"oppdrag":"Kunde: Kveitevik Sjømat AS, tema juleeksport. Presiseringer: (1) Saksverktøyet sier KV-15 (intern, 19.11, 25.11): leverandøren byttet regnskaps-API 9.11, integrasjonen skrives på nytt, ny  … (761 tegn)
+🎅 verksmesteren → spor_leveransenissen {"oppdrag":"Kunde: Kveitevik Sjømat AS. Presiseringer: (1) M1 (levert 26.10) har «mottaksapp på nettbrett» under «inngår», men R19 (19.08) sier kunden valgte håndterminaler i stedet for nettbrett, og  … (653 tegn)
+  🔨 saksnissen 📨 Kunde: Kveitevik Sjømat AS. Historikken sier Hanne lovet i R18 (03.06.2026) opplæring av nattskiftet før go-live 26.10, på Mons Brakstads tid, og i R21 (22.10) at hun «avtaler en kveld». Saken KV-10 (Opplæring i mottaket) dekker bare dagskiftet, 22.10, tolv deltakere. Finnes det noen sak, kommentar eller noe i KV-10 om opplæring av nattskiftet, gjennomført eller planlagt, med dato? Svar med sak-id, dato og ordrett tekst, eller si at ingen sak nevner nattskift. Sjekk også om KV-9 har noen komment … (563 tegn)
+  📜 historikknissen 📨 Kunde: Kveitevik Sjømat AS, tema juleeksport. Presiseringer: (1) Saksverktøyet sier KV-15 (intern, 19.11, 25.11): leverandøren byttet regnskaps-API 9.11, integrasjonen skrives på nytt, ny dato 15.02.2027, og Hanne skrev 25.11 at Arild ikke er informert. Står noe i R22, R23 eller R24 om at regnskapsintegrasjonen er forsinket eller at Arild er fortalt det? Gi ordrett sitat med referat-id og dato. (2) KV-5/KV-7: saken sier fire forsendelser fra lager 2 har gått uten logg (02.12 og 07.12) og Mons sk … (747 tegn)
+  🛷 leveransenissen 📨 Kunde: Kveitevik Sjømat AS. Presiseringer: (1) M1 (levert 26.10) har «mottaksapp på nettbrett» under «inngår», men R19 (19.08) sier kunden valgte håndterminaler i stedet for nettbrett, og KV-2 viser håndterminaler. Er M1 endret etter 19.08 til å reflektere dette, eller er nettbrett fortsatt i planen? (2) M2 er levert 26.10 med temperaturlogg, men KV-7 (åpen, sist 07.12) sier logg mangler for lager 2 og KV-5 gateway ikke levert. Har M2 noen merknad om lager 2? (3) M3 står «i rute» sist oppdatert  … (639 tegn)
+  📜 historikknissen → les_referater {"kunde":"Kveitevik"}
+  📜 historikknissen   ✓ les_referater: 2080 tegn tilbake
+  🛷 leveransenissen → les_leveranseplan {"kunde":"Kveitevik Sjømat AS"}
+  🛷 leveransenissen   ✓ les_leveranseplan: 1447 tegn tilbake
+  🔨 saksnissen → hent_saker {"kunde":"Kveitevik Sjømat AS"}
+  🔨 saksnissen   ✓ hent_saker: 10703 tegn tilbake
+  📜 historikknissen → les_referater {"referat":"R18"}
+  📜 historikknissen → les_referater {"referat":"R21"}
+  📜 historikknissen → les_referater {"referat":"R22"}
+  📜 historikknissen → les_referater {"referat":"R23"}
+  📜 historikknissen → les_referater {"referat":"R24"}
+  📜 historikknissen   ✓ les_referater: 792 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1122 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 777 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 894 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 683 tegn tilbake
+  🛷 leveransenissen Dette sier leveranseplanen for Kveitevik Sjømat AS (prosjekt «Sporbarhet fra mottak til eksport», prosjektleder Hanne Hesthamar). Sakene (R19, KV-2, KV-5, KV-7, KV-15) er ikke min kilde. Jeg refererer bare til dem slik du gjengir dem.
+  🛷 leveransenissen 
+  🛷 leveransenissen **Milepælene**
+  🛷 leveransenissen - **M1 Mottak og lager:** planlagt 26.10.2026, status levert, levert 26.10.2026 (på planlagt dato), oppdatert 27.10.2026.
+  🛷 leveransenissen - **M2 Eksportdokumenter:** planlagt 26.10.2026, status levert, levert 26.10.2026 (på planlagt dato), oppdatert 27.10.2026.
+  🛷 leveransenissen - **M3 Integrasjon mot regnskapssystemet:** planlagt 01.12.2026, status «i rute», ikke levert, oppdater … (2300 tegn)
+🎅 verksmesteren   ✓ spor_leveransenissen: 2300 tegn tilbake
+  🔨 saksnissen **Nattskift-opplæring: ingen sak nevner den.**
+  🔨 saksnissen - **KV-10 (Opplæring i mottaket):** Status er løst, ansvarlig er Hanne Hesthamar, og siste oppdatering er 22.10.2026. Saken har én kommentar, fra Hanne 22.10.2026: «Holdt 22. oktober for dagskiftet, tolv deltakere.» Den sier ikke noe om nattskift, verken gjennomført eller planlagt, og har ingen dato for en kveld. Saken er markert løst, selv om løftet om nattskiftet ikke er dekket.
+  🔨 saksnissen - **Andre saker:** Jeg leste alle 20 sakene for kunden. Ingen av dem nevner nattskift, kveldsopplæring eller en avtalt kveld. Løftene fra R18 og R21 er altså ikke dekket … (2240 tegn)
+🎅 verksmesteren   ✓ spor_saksnissen: 2240 tegn tilbake
+  📜 historikknissen **Kveitevik Sjømat AS – juleeksport (R18–R24)**
+  📜 historikknissen 
+  📜 historikknissen **(1) Regnskapsintegrasjonen forsinket / Arild informert?**
+  📜 historikknissen Nei. R22, R23 og R24 sier ingenting om at integrasjonen er forsinket. De nevner heller ikke et bytte av regnskaps-API, en omskriving eller datoen 15.02.2027. Det eneste referatet sier om regnskapsintegrasjonen er i et tidligere møte:
+  📜 historikknissen - R21 (2026-10-22, kundemøte): «Arild spurte om integrasjonen mot regnskapet. Hanne sa at den er i rute til 1. desember.»
+  📜 historikknissen 
+  📜 historikknissen Dette er det siste kunden er fortalt i referatene. R24 (2026-12-02, internt) sier bare: «Hanne sjekker status på de åpne sakene med Jo … (2634 tegn)
+🎅 verksmesteren   ✓ spor_historikknissen: 2634 tegn tilbake
+🎅 verksmesteren → spor_advokatnissen {"oppdrag":"Kunde: Kveitevik Sjømat AS. Møte i dag 10.12.2026 kl. 13 med Arild Sætre, Synnøve og Mons Brakstad om juleeksporten og det som gjenstår. Les utkastet som kunden ville gjort: sjekk kildene  … (2868 tegn)
+  ⚖️ advokatnissen 📨 Kunde: Kveitevik Sjømat AS. Møte i dag 10.12.2026 kl. 13 med Arild Sætre, Synnøve og Mons Brakstad om juleeksporten og det som gjenstår. Les utkastet som kunden ville gjort: sjekk kildene ordrett med sla_opp_kilde, finn det som er internt, og løfter vi kan bli holdt til. Gi også de tre vanskeligste spørsmålene kunden kan stille.
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen UTKAST TIL FORBEREDELSESSIDE
+  ⚖️ advokatnissen BAKGRUNN
+  ⚖️ advokatnissen Kveitevik tar imot fisk fra ca. 40 båter, eksporterer til 11 land. Vi leverer sporbarhetsløsning; go-live 26.10.2026 (R18, 03.06;  … (2824 tegn)
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R18"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R19"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R20"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R21"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R22"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R23"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R24"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-7"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-9"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-10"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-15"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-16"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-17"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-5"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M1","kunde":"Kveitevik Sjømat AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 833 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M2","kunde":"Kveitevik Sjømat AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 421 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 824 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 755 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 777 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1032 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 423 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M3","kunde":"Kveitevik Sjømat AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 449 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 350 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M4","kunde":"Kveitevik Sjømat AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 792 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-8"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 894 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1122 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 331 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 395 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-6"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 352 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"KV-2"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 777 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 683 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 331 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 409 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 436 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 594 tegn tilbake
+  ⚖️ advokatnissen ## De tre vanskeligste spørsmålene
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen **1. «Hanne sa at lager 2 skulle være på plass før juleeksporten for fullt. Nå er eksporten i gang og fire forsendelser har gått uten logg. Når kommer den?»** (Mons/Synnøve)
+  ⚖️ advokatnissen - **Hvorfor det er vanskelig:** Vi har ikke en bekreftet dato. R22 (05.11), Hanne: «det er på plass før juleeksporten starter for fullt». KV-7 (07.12), Mons: «Fire forsendelser fra lager 2 har gått med håndskrevet skjema… To kjøpere har spurt». KV-7 (04.12) sier bare «Venter på utstyr». Kjøperne i to land krever logg fra januar (R19, 19.08).
+  ⚖️ advokatnissen - **Ærlig svar:** «Vi lovet dette og har ikke  … (4850 tegn)
+🎅 verksmesteren   ✓ spor_advokatnissen: 4850 tegn tilbake
+🎅 verksmesteren # Forberedelse: Kveitevik Sjømat AS
+🎅 verksmesteren **Møte torsdag 10.12.2026 kl. 13 med Arild Sætre, Synnøve og Mons Brakstad. Tema: juleeksporten og det som gjenstår.**
+🎅 verksmesteren 
+🎅 verksmesteren ## Bakgrunn
+🎅 verksmesteren - Kveitevik tar imot fisk fra rundt 40 båter og eksporterer til 11 land. Vi leverer sporbarhetsløsningen deres (R18, 03.06.2026).
+🎅 verksmesteren - Go-live var senest 26.10 (R18). M1 Mottak og lager og M2 Eksportdokumenter ble levert 26.10 (leveranseplanen, oppdatert 27.10).
+🎅 verksmesteren - Juleeksporten er i gang. Mons skrev det i KV-7 07.12.
+🎅 verksmesteren - Det finnes ikke noe referat fra dagens møte, så alt under er status per 10.12.
+🎅 verksmesteren 
+🎅 verksmesteren ## Åpne punkter
+🎅 verksmesteren 1. **Temperaturlogg fra lager 2** (KV-7, åpen, sist endret 07.12).
+🎅 verksmesteren    - Mons skrev 07.12: «Fire forsendelser fra lager 2 har gått med håndskrevet skjema i stedet for logg. To kjøpere har spurt etter den.»
+🎅 verksmesteren    - Jostein skrev 04.12: «Venter på utstyr fra sensorleverandøren.»
+🎅 verksmesteren    - Det finnes ingen bekreftet leveringsdato.
+🎅 verksmesteren    - Kjøpere i to land krever loggen fra januar (R19, 19.08).
+🎅 verksmesteren 2. **Regnskapsintegrasjon** (KV-9, M3, frist 01.12 er passert).
+🎅 verksmesteren    - KV-9 og M3 viser fortsatt «i rute». Begge ble sist oppdatert 22.10.
+🎅 verksmesteren    - Planen har ingen ny dato.
+🎅 verksmesteren 3. **Nattskiftopplæring.** Ingen sak eller milepæl dekker den (KV-10 gjelder bare dagskiftet).
+🎅 verksmesteren 4. **Fase 2.**
+🎅 verksmesteren    - KV-16 er varsel over 4 °C. Den ble opprettet 05.11 som «ønske».
+🎅 verksmesteren    - KV-17 er kvoteoversikt per båt, opprettet 02.12 («Tilbud kommer»).
+🎅 verksmesteren    - M4 er planlagt 01.04.2027 og avhenger av tilbudet.
+🎅 verksmesteren    - Vi vet ikke om tilbudet er sendt eller godkjent. Ingen kilde sier det.
+🎅 verksmesteren 
+🎅 verksmesteren ## Lovet mot levert
+🎅 verksmesteren 
+🎅 verksmesteren | Løfte | Hva kildene sier | Vurdering |
+🎅 verksmesteren |---|---|---|
+🎅 verksmesteren | Mottakstall i Excel (Hanne til Arild, R18 03.06) | KV-8 løst 20.10. R22 05.11: Arild er fornøyd. | **Holdt.** |
+🎅 verksmesteren | Go-live senest 26.10 (R18) | M1 levert 26.10. R21 22.10: «står». | **Holdt.** |
+🎅 verksmesteren | Mottaksapp på nettbrett | Kunden droppet nettbrett i R19 (19.08) og valgte håndterminaler. KV-2 er testet 15.10. R22: Mons sier at de virker godt. | **Endret av kunden, ikke brutt.** M1 i planen sier fortsatt «nettbrett» (oppdatert 27.10) og er utdatert. |
+🎅 verksmesteren | Temperaturlogg som vedlegg til hver forsendelse fra go-live (Hanne til Synnøve, R19 19.08) | KV-6 er løst (testforsendelse godkjent 22.10) og M2 er levert 26.10. R22 05.11: lager 2 mangler logg. KV-7 07.12: fortsatt uten logg. | **Delvis brutt.** Lager 1 virker (KV-4). Lager 2 virker ikke. Planen og KV-6 sier «levert» mens KV-7 står åpen. |
+🎅 verksmesteren | Logg for lager 2 «før juleeksporten starter for fullt» (Hanne, R22 05.11) | Ingen dato oppgitt. KV-7 07.12 viser at den ikke er på plass mens eksporten er i gang. | **Brutt.** Siste kilde er 07.12, så det er ukjent om det er gjort senere. |
+🎅 verksmesteren | Nattskiftopplæring før go-live 26.10 (Hanne til Mons, R18 03.06). I R21 22.10 sa hun at hun «avtaler en kveld». | KV-10 er løst, men dekker bare dagskiftet (22.10, 12 deltakere). Ingen referat eller sak etter 22.10 nevner nattskiftet. | **Brutt, ukjent om gjort senere.** Nattskiftet tar imot halvparten av fisken. KV-10 er markert løst uten å dekke løftet. |
+🎅 verksmesteren | Regnskapsintegrasjon klar 01.12 (Hanne, R21 22.10: «i rute») | KV-9 og M3 er ikke oppdatert siden 22.10. M3 er forsinket med 9 dager. Det finnes ingen levert-dato. Se også den interne delen. | **Brutt.** Fristen er passert og det finnes ingen levert-dato. Kunden er ikke fortalt noe nytt. |
+🎅 verksmesteren | Tilbud med fast pris på regnskapsintegrasjon (Sigrid, R19 19.08) | Det finnes ingen kundesynlig kilde på at tilbudet er godtatt. Det står bare i internt R20 (16.09). | **Vet ikke.** Det mangler en kundekilde. Bekreft med Arild. |
+🎅 verksmesteren | KV-16 tas med som ønske (R22 05.11) | KV-16 er åpen, sist endret 05.11. | **Holdt som ønske.** Ingenting er lovet om pris eller dato. |
+🎅 verksmesteren 
+🎅 verksmesteren ## Forslag til agenda
+🎅 verksmesteren 1. **Lager 2 og temperaturlogg.** Hent inn ærlig status. Avtal midlertidig løsning for forsendelsene frem til loggen virker. Kjøperne krever logg fra januar.
+🎅 verksmesteren 2. **Regnskapsintegrasjon.** Gi status og et nytt estimat. Foreslå manuell fakturering i mellomtiden.
+🎅 verksmesteren 3. **Nattskiftopplæring.** Kom med 2–3 konkrete kvelder og la Mons velge.
+🎅 verksmesteren 4. **Fase 2.** Si hvor tilbudet står (KV-17, og KV-16 hvis vi tar det med). Ikke lov pris eller dato for M4.
+🎅 verksmesteren 
+🎅 verksmesteren ## De tre vanskeligste spørsmålene
+🎅 verksmesteren 
+🎅 verksmesteren **1. «Dere sa lager 2 var på plass før juleeksporten. Nå har fire forsendelser gått uten logg. Når kommer den?»**
+🎅 verksmesteren - Svar: «Vi lovet det og har ikke holdt det. Utstyret fra leverandøren er ikke kommet. Vi har ingen bekreftet dato og lover ingen før vi har den. Vi sier fra samme dag vi får den. Til da avtaler vi en midlertidig løsning.»
+🎅 verksmesteren - Kilder: R22 05.11, KV-7 04.12 og 07.12, R19 19.08.
+🎅 verksmesteren 
+🎅 verksmesteren **2. «Dere sa 22. oktober at regnskapet var i rute til 1. desember. Hva har skjedd, og hvorfor hørte vi ikke noe?»**
+🎅 verksmesteren - Svar: «Det stemmer ikke lenger, og vi burde ha sagt fra tidligere. Leverandøren byttet API uten varsel, og integrasjonen må skrives på nytt. Vårt estimat er 15. februar, men det er et estimat. Det gamle API-et slutter ved nyttår. Vi foreslår at fakturaene føres for hånd frem til integrasjonen er ferdig.»
+🎅 verksmesteren - Kilder: R21 22.10, KV-9 22.10, M3 22.10 og KV-15 (internt).
+🎅 verksmesteren 
+🎅 verksmesteren **3. «Nattskiftet tar imot halvparten av fisken. Hvorfor har de ikke fått opplæring?»**
+🎅 verksmesteren - Svar: «Den er ikke holdt. Saken ble lukket etter dagskiftet uten å dekke nattskiftet. Vi foreslår disse kveldene, og du velger.»
+🎅 verksmesteren - Kilder: R18 03.06, R21 22.10, KV-10 22.10.
+🎅 verksmesteren 
+🎅 verksmesteren ## Internt, ikke for kunden
+🎅 verksmesteren - **KV-5 (intern sak).** Gatewayen til lager 2 er ikke kommet (02.12). Leverandøren lovet den til 20.11 og sier nå «før jul». Det er ikke bekreftet. Ikke bruk «før jul» som dato overfor kunden.
+🎅 verksmesteren - **KV-15 (intern sak, 19.11 og 25.11).**
+🎅 verksmesteren   - Leverandøren byttet API 9.11 uten varsel. Integrasjonen skrives på nytt, med estimat 15.02.2027. Prisen er fast, så kostnaden er vår.
+🎅 verksmesteren   - Hanne skrev 25.11 at Arild ikke er informert, og at det skulle tas i desembermøtet.
+🎅 verksmesteren   - Det er ikke dokumentert at han er informert. Ingen referat nevner det.
+🎅 verksmesteren   - Si til kunden: årsak, estimat og forslag om manuell fakturering. Ikke si noe om fast pris og vår kostnad.
+🎅 verksmesteren - **R23 (internt, 19.11).**
+🎅 verksmesteren   - KV-16 prises som del av fase 2. Jostein anslår to dager.
+🎅 verksmesteren   - KV-20 (innlogging uten kode) er fortsatt nei. Mons har spurt igjen. KV-20 ble avvist 30.09 og er synlig for kunden, så vær klar for at Mons tar det opp.
+🎅 verksmesteren   - Kunden er bare fortalt at KV-16 er et ønske.
+🎅 verksmesteren - **R24 (internt, 02.12).** Sigrid lager fase 2-tilbud med KV-16 som del av det. Arild vil snakke om dette i dag.
+🎅 verksmesteren - **R20 (internt, 16.09).** Regnskapstilbudet er godtatt. Dette er eneste kilde.
+🎅 verksmesteren - **Statusene i KV-9 og M3.** De er feil, og kunden kan se dem. Rett dem etter møtet.
+🎅 verksmesteren 
+🎅 verksmesteren ## Vet ikke (mangler kilde)
+🎅 verksmesteren - Om boksen til lager 2 er levert eller montert etter 07.12. KV-5 og KV-7 har ingen nyere kommentar.
+🎅 verksmesteren - Om nattskiftopplæringen er holdt. Ingen kilde etter 22.10.
+🎅 verksmesteren - Om fase 2-tilbudet er sendt eller godkjent.
+🎅 verksmesteren - Om regnskapstilbudet er godtatt, sett fra kundens side.
+🎅 verksmesteren 
+🎅 verksmesteren **Sjekk med Hanne og Jostein før kl. 13.** Be om status på boksen, en ny dato for regnskapsintegrasjonen og en kveld til nattskiftet. Be også om svar på om tilbudet er sendt.
+
+🎄 20 kall til modellen, 102 711 tokens inn, 25 926 ut

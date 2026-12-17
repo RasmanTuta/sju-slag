@@ -1,0 +1,279 @@
+
+🎄 Jeg har møte med Glitreheim Fjernvarme klokken 14 i dag. Temaet er status på kundeportalen og planen for 2027. Lag forberedelsessiden.
+
+🎅 verksmesteren → spor_historikknissen {"oppdrag":"Kunde: Glitreheim Fjernvarme (hele navnet). Tema: status på kundeportalen og planen for 2027. Periode: alle tilgjengelige møtereferater t.o.m. i dag 10.12.2026. Jeg vil ha tilbake ALLE løf … (561 tegn)
+🎅 verksmesteren → spor_saksnissen {"oppdrag":"Kunde: Glitreheim Fjernvarme (hele navnet). Tema: kundeportalen og planen for 2027. Periode: alle saker til og med 10.12.2026. Jeg vil ha status på alle saker for kunden (åpne, i arbeid, l … (347 tegn)
+🎅 verksmesteren → spor_leveransenissen {"oppdrag":"Kunde: Glitreheim Fjernvarme (hele navnet). Tema: kundeportalen og planen for 2027. Periode: hele leveranseplanen, inkludert 2026 og 2027. Dagens dato er 10.12.2026. Jeg vil ha status på a … (392 tegn)
+  🔨 saksnissen 📨 Kunde: Glitreheim Fjernvarme (hele navnet). Tema: kundeportalen og planen for 2027. Periode: alle saker til og med 10.12.2026. Jeg vil ha status på alle saker for kunden (åpne, i arbeid, løste): sak-id, tittel, status, opprettet/oppdatert dato, siste kommentar med dato, og om saken er synlig for kunden eller intern. Svar som liste.
+  📜 historikknissen 📨 Kunde: Glitreheim Fjernvarme (hele navnet). Tema: status på kundeportalen og planen for 2027. Periode: alle tilgjengelige møtereferater t.o.m. i dag 10.12.2026. Jeg vil ha tilbake ALLE løfter (fra oss og fra kunden) om kundeportalen og 2027-planen: hvem som lovet, hva, til når (frist), dato og referat-id. Ta også med beslutninger, endringer der kunden har gått med på å flytte eller droppe noe, og alt referatene sier er «levert». Marker hva som er interne møter/forhold (ikke for kunden). Svar som … (547 tegn)
+  🛷 leveransenissen 📨 Kunde: Glitreheim Fjernvarme (hele navnet). Tema: kundeportalen og planen for 2027. Periode: hele leveranseplanen, inkludert 2026 og 2027. Dagens dato er 10.12.2026. Jeg vil ha status på alle milepæler: milepæl-id, navn, planlagt dato, status, hva som inngår, og sist oppdatert. Marker milepæler der datoen er passert men status fortsatt er «i rute»/ikke levert. Svar som liste.
+  🛷 leveransenissen → les_leveranseplan {"kunde":"Glitreheim Fjernvarme"}
+  🛷 leveransenissen   ✓ les_leveranseplan: 2153 tegn tilbake
+  🔨 saksnissen → hent_saker {"kunde":"Glitreheim Fjernvarme AS"}
+  🔨 saksnissen   ✓ hent_saker: 15307 tegn tilbake
+  📜 historikknissen → les_referater {"kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen   ✓ les_referater: 3198 tegn tilbake
+  📜 historikknissen → les_referater {"referat":"R01","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R02","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R03","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R04","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R05","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R06","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R07","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R08","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R09","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen → les_referater {"referat":"R10","kunde":"Glitreheim Fjernvarme"}
+  📜 historikknissen   ✓ les_referater: 1090 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1396 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1158 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1027 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 913 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1191 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 954 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 842 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1198 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 914 tegn tilbake
+  🛷 leveransenissen **Leveranseplan: Kundeportal for fjernvarme, Glitreheim Fjernvarme AS**
+  🛷 leveransenissen Prosjektleder: Bjørn Bjelland. Kundens kontakt: Marit Granstrøm. Status per 10.12.2026.
+  🛷 leveransenissen 
+  🛷 leveransenissen **Levert**
+  🛷 leveransenissen - **M1 Testmiljø og innlogging**
+  🛷 leveransenissen   - Planlagt 31.03.2026. Levert 27.03.2026, altså 4 dager før planen. Sist oppdatert 30.03.2026.
+  🛷 leveransenissen   - Inngår: testmiljø og innlogging med BankID.
+  🛷 leveransenissen - **M2 Go-live, første versjon**
+  🛷 leveransenissen   - Planlagt 17.08.2026. Levert 17.08.2026, altså på dato. Sist oppdatert 18.08.2026.
+  🛷 leveransenissen   - Inngår: forbruksgraf per time, dag og måned, Mine avtaler og kontaktskjema til kundeservice.
+  🛷 leveransenissen - **M3 Driftsvarsling**
+  🛷 leveransenissen   - Planla … (2184 tegn)
+🎅 verksmesteren   ✓ spor_leveransenissen: 2184 tegn tilbake
+  🔨 saksnissen Alle 26 sakene gjelder Glitreheim Fjernvarme AS. Sakene merket **INTERN** skal ikke vises til kunden som de er.
+  🔨 saksnissen 
+  🔨 saksnissen ## Åpne og i arbeid
+  🔨 saksnissen 
+  🔨 saksnissen - **S-107 Varsel på SMS ved driftsavbrudd**
+  🔨 saksnissen   - Status: åpen. Ansvarlig: Tiril Tinde. Synlig for kunde.
+  🔨 saksnissen   - Opprettet 17.04.2026, oppdatert 18.11.2026.
+  🔨 saksnissen   - Siste kommentar, 18.11.2026, Tiril Tinde: «Ikke noe nytt fra innkjøp. Purret igjen.»
+  🔨 saksnissen   - Sendingen virker bare i test (20.08). Den er ikke slått på i produksjon (15.09). Avtalen med SMS-leverandøren ligger fortsatt hos innkjøp. Saken skulle ifølge Bjørn være klar før fyringssesongen.
+  🔨 saksnissen - **S-109 Eksport av forb … (6750 tegn)
+🎅 verksmesteren   ✓ spor_saksnissen: 6750 tegn tilbake
+  📜 historikknissen **Glitreheim Fjernvarme AS: kundeportalen og planen for 2027**
+  📜 historikknissen Grunnlag: 10 referater (R01–R10), 12. mars til 26. november 2026. Det finnes ikke referat fra møtet 10. desember. R10 er bare forberedelsen til det.
+  📜 historikknissen 
+  📜 historikknissen ## Løfter fra oss (leverandøren)
+  📜 historikknissen 
+  📜 historikknissen **Levert ifølge referatene**
+  📜 historikknissen - **Testmiljø og BankID-innlogging** innen utgangen av mars (Bjørn, R01, 12.3., kundemøte). R02 (16.4., kundemøte) sier at begge var på plass 27. mars.
+  📜 historikknissen - **Forsiden skal laste på under to sekunder**, også på mobil, og vi tester mot kravet før go-live (Bjørn, R01, 12.3., kundemøte). R07 (27.8., kundemøte): Eirik sa at forsi … (7334 tegn)
+🎅 verksmesteren   ✓ spor_historikknissen: 7334 tegn tilbake
+🎅 verksmesteren → spor_leveransenissen {"oppdrag":"Kunde: Glitreheim Fjernvarme AS, kundeportalen. Motstrid å avgjøre. (1) M3 Driftsvarsling står som levert 14.09.2026 (oppdatert 21.09.2026) og inkluderer «varsel på SMS». Men sak S-107 (SM … (903 tegn)
+🎅 verksmesteren → spor_historikknissen {"oppdrag":"Kunde: Glitreheim Fjernvarme AS, kundeportalen. Presiserende spørsmål, svar med referat-id og dato (ordrett sitat der mulig): (1) WCAG 2.1 AA: R04 (04.06) lovet gjennomgang og rapport; R06 … (867 tegn)
+  🛷 leveransenissen 📨 Kunde: Glitreheim Fjernvarme AS, kundeportalen. Motstrid å avgjøre. (1) M3 Driftsvarsling står som levert 14.09.2026 (oppdatert 21.09.2026) og inkluderer «varsel på SMS». Men sak S-107 (SMS-varsel, åpen, siste kommentar 18.11.2026 Tiril Tinde: «Ikke noe nytt fra innkjøp. Purret igjen.») og internt referat R08 (17.09.2026) sier SMS ikke er slått på i produksjon fordi innkjøp ikke har godkjent SMS-avtalen. Hva gjelder nå for SMS i M3? Finnes det en nyere kilde i planen enn 21.09? (2) M4 Fakturaark … (889 tegn)
+  📜 historikknissen 📨 Kunde: Glitreheim Fjernvarme AS, kundeportalen. Presiserende spørsmål, svar med referat-id og dato (ordrett sitat der mulig): (1) WCAG 2.1 AA: R04 (04.06) lovet gjennomgang og rapport; R06 (25.06, internt) og sak S-111 (avvist 02.07) sier ikke i omfang, Bjørn skulle ta det opp som endringsønske. Er det i R07, R08, R09 eller R10 noe om at kunden fikk beskjed eller har sagt noe? (2) Forsiden under to sekunder (R01): er det målt eller diskutert senere? Sak S-128 (12.11) viser målt 4–6 sekunder på m … (853 tegn)
+  🛷 leveransenissen → les_leveranseplan {"kunde":"Glitreheim"}
+  🛷 leveransenissen   ✓ les_leveranseplan: 2153 tegn tilbake
+  📜 historikknissen → les_referater {"kunde":"Glitreheim"}
+  📜 historikknissen   ✓ les_referater: 3198 tegn tilbake
+  📜 historikknissen → les_referater {"referat":"R01"}
+  📜 historikknissen → les_referater {"referat":"R04"}
+  📜 historikknissen → les_referater {"referat":"R06"}
+  📜 historikknissen → les_referater {"referat":"R07"}
+  📜 historikknissen → les_referater {"referat":"R08"}
+  📜 historikknissen → les_referater {"referat":"R09"}
+  📜 historikknissen → les_referater {"referat":"R10"}
+  📜 historikknissen   ✓ les_referater: 1158 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 954 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1396 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 842 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 913 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 914 tegn tilbake
+  📜 historikknissen   ✓ les_referater: 1191 tegn tilbake
+  📜 historikknissen → sok_i_referater {"sok":"rapport","kunde":"Glitreheim"}
+  📜 historikknissen → sok_i_referater {"sok":"sekunder","kunde":"Glitreheim"}
+  📜 historikknissen → sok_i_referater {"sok":"eksempeldata"}
+  📜 historikknissen → sok_i_referater {"sok":"kontaktskjema","kunde":"Glitreheim"}
+  📜 historikknissen   ✓ sok_i_referater: 429 tegn tilbake
+  📜 historikknissen   ✓ sok_i_referater: 1278 tegn tilbake
+  📜 historikknissen   ✓ sok_i_referater: 800 tegn tilbake
+  📜 historikknissen   ✓ sok_i_referater: 274 tegn tilbake
+  🛷 leveransenissen **Kilde:** Bare leveranseplanen for Glitreheim. Jeg har ikke sakene eller referatene som kilde. Jeg gjengir derfor det du har sagt om S-107, R07, R08 og S-115 uten å ha sjekket det.
+  🛷 leveransenissen 
+  🛷 leveransenissen **(1) M3 Driftsvarsling, SMS**
+  🛷 leveransenissen - Planen sier at M3 er levert 14.09.2026, ett døgn før planlagt dato 15.09.2026. Status ble sist oppdatert 21.09.2026.
+  🛷 leveransenissen - Punktet «Varsel på SMS ved driftsavbrudd» ligger under «inngår» i M3. Planen har ingen merknad eller unntak for SMS på M3.
+  🛷 leveransenissen - Planen har ingen nyere kilde enn 21.09.2026 for M3. Den viser ingen historikk, og den nyeste oppdateringen i hele planen er M5 27.11.2026. P … (2590 tegn)
+🎅 verksmesteren   ✓ spor_leveransenissen: 2590 tegn tilbake
+  📜 historikknissen Jeg har lest alle ti referatene (R01–R10) for Glitreheim. R02, R03 og R05 leste jeg ikke i sin helhet. For dem brukte jeg søketreff. Sakene S-110, S-111, S-123 og S-128 har jeg ikke tilgang til.
+  📜 historikknissen 
+  📜 historikknissen **1. WCAG 2.1 AA**
+  📜 historikknissen - Kunden fikk ikke beskjed om at gjennomgangen er utenfor omfanget, ifølge referatene. I R07, R08, R09 og R10 står ordet WCAG eller «universell utforming» ikke. Heller ikke noe om en rapport eller et endringsønske.
+  📜 historikknissen - R04 (04.06, kundemøte): «Bjørn sa at vi gjør en gjennomgang av portalen mot WCAG 2.1 AA før go-live, og at Glitreheim får rapporten.» Eirik hadde sagt at styret har ved … (3765 tegn)
+🎅 verksmesteren   ✓ spor_historikknissen: 3765 tegn tilbake
+🎅 verksmesteren → spor_advokatnissen {"oppdrag":"Kunde: Glitreheim Fjernvarme AS. Møte i dag 10.12.2026 kl. 14, tema: status på kundeportalen og planen for 2027. Les utkastet til forberedelsesside under som kunden ville gjort: sjekk kild … (3191 tegn)
+  ⚖️ advokatnissen 📨 Kunde: Glitreheim Fjernvarme AS. Møte i dag 10.12.2026 kl. 14, tema: status på kundeportalen og planen for 2027. Les utkastet til forberedelsesside under som kunden ville gjort: sjekk kildene ordrett med sla_opp_kilde, finn det som er internt og må ut av den kundevendte delen, og løfter vi kan bli holdt til. Rett det du finner, og gi de tre vanskeligste spørsmålene kunden kan stille.
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen UTKAST
+  ⚖️ advokatnissen Bakgrunn: Portal levert i milepæler: M1 testmiljø/BankID levert 27.03 (R02 16.04, S-101, S-102); M2 go-li … (3162 tegn)
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R01"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R02"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R03"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R04"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R05"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R06"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R07"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R08"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R09"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1396 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1158 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"R10"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1027 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 913 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1090 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1198 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-107"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 954 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1191 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-109"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-110"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 842 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-111"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-115"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 914 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-128"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 866 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 453 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-123"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-124"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 1025 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-131"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 894 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 739 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-120"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 873 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-130"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 642 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M3","kunde":"Glitreheim Fjernvarme AS"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M4","kunde":"Glitreheim Fjernvarme AS"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M5","kunde":"Glitreheim Fjernvarme AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 407 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 522 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M6","kunde":"Glitreheim Fjernvarme AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 480 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 485 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M2","kunde":"Glitreheim Fjernvarme AS"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"M1","kunde":"Glitreheim Fjernvarme AS"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 583 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 337 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 352 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 350 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 360 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 305 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-101"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-102"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-112"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-113"}
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-114"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 426 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 610 tegn tilbake
+  ⚖️ advokatnissen → sla_opp_kilde {"id":"S-118"}
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 496 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 411 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 434 tegn tilbake
+  ⚖️ advokatnissen   ✓ sla_opp_kilde: 395 tegn tilbake
+  ⚖️ advokatnissen **De tre vanskeligste spørsmålene (Eirik, Per og kanskje Anne)**
+  ⚖️ advokatnissen 
+  ⚖️ advokatnissen 1. **«Er SMS-varselet slått på? Vinteren er her.»**
+  ⚖️ advokatnissen    - Hvorfor det er vanskelig: Bjørn sa i R07 (27.08) at varslingen var «levert, på e-post og SMS». Det stemte ikke. R02 (16.04) lovet begge deler «før fyringssesongen starter i oktober».
+  ⚖️ advokatnissen    - Ærlig svar: «Nei. SMS er ikke slått på i produksjon. E-postvarsel og avbruddskart virker. SMS venter på en avtalegodkjenning hos vårt eget innkjøp. Vi beklager at vi sa det var levert. Vi gir dere en dato, eller en midlertidig rutine, innen [dato vi kan stå for].»
+  ⚖️ advokatnissen    - Kilder: R08 17.09 ( … (6434 tegn)
+🎅 verksmesteren   ✓ spor_advokatnissen: 6434 tegn tilbake
+🎅 verksmesteren → spor_saksnissen {"oppdrag":"Kunde: Glitreheim Fjernvarme AS. Presiserende spørsmål: Har sak S-113 (Avbruddskart) en kommentar 22.06.2026 med innholdet «Eksempeldata fra Per mottatt.»? Du oppga bare siste kommentar 14 … (486 tegn)
+  🔨 saksnissen 📨 Kunde: Glitreheim Fjernvarme AS. Presiserende spørsmål: Har sak S-113 (Avbruddskart) en kommentar 22.06.2026 med innholdet «Eksempeldata fra Per mottatt.»? Du oppga bare siste kommentar 14.09 «I produksjon.» Gjengi alle kommentarer på S-113 med dato og forfatter, ordrett. Sjekk også om noen annen sak (S-112, S-114, S-109, S-110) har kommentarer som nevner eksempeldata fra Per Vinterlid, ukentlig rapport til Anne, eller at SMS er slått på i produksjon etter 18.11.2026.
+  🔨 saksnissen → hent_saker {"kunde":"Glitreheim Fjernvarme AS"}
+  🔨 saksnissen   ✓ hent_saker: 15307 tegn tilbake
+  🔨 saksnissen **Er det en kommentar 22.06.2026 på S-113 med teksten «Eksempeldata fra Per mottatt.»?**
+  🔨 saksnissen Ja. Jeg tok bare med siste kommentar i forrige svar, og det var ufullstendig. S-113 «Avbruddskart» (løst, ansvarlig Even Eikenes, sist oppdatert 14.09.2026) har disse to kommentarene:
+  🔨 saksnissen 
+  🔨 saksnissen - 22.06.2026, Even Eikenes: «Eksempeldata fra Per mottatt.»
+  🔨 saksnissen - 14.09.2026, Even Eikenes: «I produksjon.»
+  🔨 saksnissen 
+  🔨 saksnissen Kommentaren nevner bare «Per», ikke etternavn. Saken sier altså ikke at det er Per Vinterlid.
+  🔨 saksnissen 
+  🔨 saksnissen **Sjekk av de andre sakene**
+  🔨 saksnissen 
+  🔨 saksnissen | Sak | Kommentarer |
+  🔨 saksnissen |---|---|
+  🔨 saksnissen | S-112 (Rolle: driftsoperatør, løst) | 05.06.2026, Even Eikenes … (2484 tegn)
+🎅 verksmesteren   ✓ spor_saksnissen: 2484 tegn tilbake
+🎅 verksmesteren # Forberedelse: Glitreheim Fjernvarme AS, torsdag 10.12.2026 kl. 14
+🎅 verksmesteren **Tema:** status på kundeportalen og planen for 2027
+🎅 verksmesteren 
+🎅 verksmesteren ## 1. Bakgrunn
+🎅 verksmesteren - **Levert i tråd med planen:**
+🎅 verksmesteren   - M1 testmiljø og BankID, 27.03 (plan M1, S-101, S-102).
+🎅 verksmesteren   - M2 go-live 17.08, på dato (plan M2, S-118, R07 27.08).
+🎅 verksmesteren   - Avbruddskart og e-postvarsel i produksjon 14.09 (S-113, S-114). Driftsoperatørrollen kom 04.09 (S-112).
+🎅 verksmesteren   - Kontaktskjemaet er i produksjon 12.08 (S-110).
+🎅 verksmesteren - **Kontaktpersoner:** Marit Granstrøm er i permisjon 01.10–mars. Eirik Stjernholm er kontaktperson i mellomtiden (R07 27.08).
+🎅 verksmesteren - **Dagens deltakere:** Eirik og Per, kanskje Anne (R10 26.11, internt). Det finnes ikke referat fra i dag.
+🎅 verksmesteren 
+🎅 verksmesteren ## 2. Åpne punkter (synlige for kunden)
+🎅 verksmesteren | Id | Hva | Status |
+🎅 verksmesteren |---|---|---|
+🎅 verksmesteren | S-107 | SMS-varsel ved avbrudd | Åpen. 18.11, Tiril: «Ikke noe nytt fra innkjøp. Purret igjen.» |
+🎅 verksmesteren | S-109 | Excel-eksport | I arbeid. 30.11, Mads: «Blir ikke ferdig før kodefrysen.» |
+🎅 verksmesteren | S-115 | Fakturaarkiv | I arbeid. 03.12, Tiril: «Halvveis. I rute.» |
+🎅 verksmesteren | S-128 | Forsiden laster tregt på mobil | Åpen. 12.11, Even: «Målt 4 til 6 sekunder på mobil over 4G.» Anne klaget 09.11. |
+🎅 verksmesteren | S-124 | Eksport av avbruddslogg til årsrapport (Per) | Åpen, **ubesvart siden 14.10** |
+🎅 verksmesteren | S-131 | Banner om julestengt kundeservice (Anne) | Åpen, **ubesvart siden 01.12**. Stengt 24.–27.12 og 31.12–01.01. Haster. |
+🎅 verksmesteren | S-120 | Logo og farger til e-postmaler | Venter på kunden siden 10.09. Marit er i permisjon, så spør Eirik. |
+🎅 verksmesteren 
+🎅 verksmesteren ## 3. Lovet mot levert
+🎅 verksmesteren | Løfte | Hva kildene sier | Vurdering |
+🎅 verksmesteren |---|---|---|
+🎅 verksmesteren | **SMS-varsel før fyringssesongen i oktober** (Bjørn, R02 16.04) | Bjørn sa til kunden at det var levert på e-post og SMS (R07 27.08). Plan M3 (oppdatert 21.09) sier levert 14.09 og inkluderer SMS. S-107 sier at SMS ikke er i produksjon, og S-107 er nyere. Siste kommentar er 18.11. Tiril skrev 15.09: «Ikke slått på i produksjon.» | **Brutt.** Fristen er passert, og 18.11 var SMS fortsatt ikke på. Statusen «levert» i R07 og M3 stemmer ikke. Jeg har ingen kilde etter 18.11. |
+🎅 verksmesteren | **Excel-eksport «før jul»** (Bjørn, R03 07.05) | S-109 30.11: «Blir ikke ferdig før kodefrysen» (18.12–04.01). | **Kommer til å brytes.** Fristen er ikke passert, men vi leverer ikke i tide. Si det selv. |
+🎅 verksmesteren | **Forsiden under 2 sek, også mobil, testet før go-live** (R01 12.03) | S-128 12.11: 4–6 sek på mobil. R07 27.08: «merkbart raskere enn den gamle». | **Ikke oppfylt per 12.11.** Jeg fant ingen måling før go-live i referatene. |
+🎅 verksmesteren | **WCAG 2.1 AA-gjennomgang og rapport før go-live** (Bjørn, R04 04.06) | Ikke levert. Ingen kundemøte viser at kunden fikk beskjed om at den ikke er i omfang. | **Brutt.** Kunden er ikke informert, og styret deres har krav om universell utforming. |
+🎅 verksmesteren | **Fakturaarkiv** | Opprinnelig 01.10. Flyttet til 15.01.2027, og kunden gikk med på det (R07 27.08). Plan M4 sier fortsatt 01.10 «i rute», men den ble sist oppdatert 20.06 og er utdatert. S-115 03.12: i rute. | **Endret, ikke brutt.** R07 27.08 er nyere enn planen. Marit ba om at datoen ikke flyttes igjen. |
+🎅 verksmesteren | **Engelsk språkversjon fra go-live** (R02 16.04) | Flyttet til våren 2027. Marit foreslo det selv (R05 18.06). Plan M6: 30.04.2027, «ikke startet». | **Endret, ikke brutt.** |
+🎅 verksmesteren | **Ukentlig rapport til Anne fra august** (Sigrid, R05 18.06) | Ingen referat eller sak nevner at den er sendt. | **Vet ikke.** Det som mangler, er bekreftelse fra Sigrid eller kundeservice. Sjekk før møtet. |
+🎅 verksmesteren | **Eksempeldata fra Per innen to uker** (kundens løfte, R04 04.06) | S-113 22.06, Even: «Eksempeldata fra Per mottatt.» Etternavn er ikke oppgitt. | **Sannsynligvis levert.** |
+🎅 verksmesteren | **Altinn-fakturaer: «kommer tilbake til det»** (R03 07.05) | Ingen frist, ingen sak, ikke nevnt senere. | **Ikke fulgt opp.** Gi et svar eller en frist for svar. |
+🎅 verksmesteren | **Opplæring driftssentral i september** (R07 27.08) | Den ble holdt 15.09 (bare R08, internt). Rollen er i produksjon 04.09 (S-112). | Levert. |
+🎅 verksmesteren 
+🎅 verksmesteren Planen mangler milepæler for Excel, WCAG, ukentlig rapport og Altinn.
+🎅 verksmesteren 
+🎅 verksmesteren ## 4. Forslag til agenda
+🎅 verksmesteren 1. Status på det som er levert (M1–M3, kontaktskjema).
+🎅 verksmesteren 2. Det vi ikke har holdt: SMS, forsiden på mobil, WCAG. Si det selv og legg fram en plan.
+🎅 verksmesteren 3. Excel (kommer etter kodefrysen) og fakturaarkiv 15.01.
+🎅 verksmesteren 4. Planen for 2027: forvaltning, Selvbetjening 2 (M5, 15.03.2027, avhenger av budsjett), engelsk (M6, 30.04.2027) og WCAG som endringsønske.
+🎅 verksmesteren 5. Kundens åpne ønsker: S-131 (banner, haster), S-124 (avbruddslogg), S-120 (logo og farger). Avklar også Altinn.
+🎅 verksmesteren 
+🎅 verksmesteren ## 5. De tre vanskeligste spørsmålene
+🎅 verksmesteren 1. **«Er SMS-varselet slått på? Vinteren er her.»**
+🎅 verksmesteren    - Svar: «Nei. E-postvarsel og avbruddskart virker. SMS venter på en avtalegodkjenning hos vårt eget innkjøp. Vi beklager at vi sa det var levert. Vi gir dere en dato eller en midlertidig rutine innen [dato dere kan stå for].»
+🎅 verksmesteren    - Kilder: S-107 18.11, R02 16.04, R07 27.08.
+🎅 verksmesteren 2. **«Dere lovet Excel før jul og WCAG-rapport før go-live. Hvor er de?»**
+🎅 verksmesteren    - Svar: «Excel kommer etter kodefrysen, altså etter 04.01. Vi gir ikke dato før Mads har bekreftet den. WCAG-gjennomgangen er ikke i kontraktens omfang, og det burde vi ha sagt i sommer. Vi tilbyr den som endringsønske med pris og tidsplan.»
+🎅 verksmesteren    - Kilder: R03 07.05, S-109 30.11, R04 04.06.
+🎅 verksmesteren 3. **«Forsiden skulle laste på under 2 sekunder. Hva er den på mobil?»**
+🎅 verksmesteren    - Svar: «Vi har målt 4–6 sekunder på mobil over 4G, så kravet er ikke nådd. Vi legger fram en tiltaksplan og en dato etter at Even har vurdert den.»
+🎅 verksmesteren    - Kilder: R01 12.03, S-128 12.11.
+🎅 verksmesteren 
+🎅 verksmesteren ## 6. Internt, ikke for kunden
+🎅 verksmesteren - **Feil i forbruksgrafen for kunder med to målere (S-123, R09 08.10, R10 26.11).**
+🎅 verksmesteren   - **Omfang:** 312 kunder, mest næringskunder, ser bare den ene måleren (S-123 20.11). Fakturaene er riktige.
+🎅 verksmesteren   - **Status på fiksen:** Den er i test. Den går i produksjon etter kodefrysen, tidligst 05.01 (S-123 25.11, R10).
+🎅 verksmesteren   - **Beslutning:** Bjørn sa 08.10 at dette ikke skal meldes før fiks og omfang er kjent. Omfanget er nå kjent. R10 sier at teamet må bestemme før møtet om og hvordan det tas opp. Jeg finner ingen konklusjon i referatene.
+🎅 verksmesteren   - **Anbefaling:** Bestem dette med Bjørn før kl. 14. Jeg anbefaler å ta det opp selv. Si at fakturaene er riktige og at fiksen kommer tidligst 05.01. Ikke lov dato. Hvis Eirik spør om forbruket, må vi ikke benekte feilen.
+🎅 verksmesteren   - **Kobling til Excel:** S-109 ble satt på vent 08.10 «til en feil i tallgrunnlaget er rettet». Det henger sammen med denne feilen.
+🎅 verksmesteren - **WCAG:** S-111 er avvist 02.07 som «ikke i omfang», og R06 25.06 sier at Bjørn skulle ta det opp som endringsønske. Kunden har ikke fått beskjed.
+🎅 verksmesteren - **Budsjett 2027:** Forvaltning på 40 timer i måneden, pluss Selvbetjening 2 og engelsk. Sigrid lager tilbudet (R10). Even er hovedansvarlig fra 01.10 (R08).
+🎅 verksmesteren - **S-130:** Sikkerhetsoppdatering av to avhengigheter, tas etter kodefrysen (23.11). Ingen er eksponert utad. Ikke ta det opp. Hvis noen spør, svar kort.
+🎅 verksmesteren - Kartkomponenten er felles med Glitrevik-prosjektet (R08). Ikke nevn det.
+🎅 verksmesteren - **Planen må rettes:** M3 (SMS) er ført som levert uten å være det. M4 viser fortsatt 01.10 «i rute».
+🎅 verksmesteren - **Kodefrys 18.12–04.01** (R10). Det gir lite rom for å love noe nytt før 15.01.
+
+🎄 23 kall til modellen, 174 904 tokens inn, 28 987 ut
