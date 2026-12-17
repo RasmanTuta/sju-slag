@@ -13,6 +13,7 @@ import com.anthropic.models.messages.ToolResultBlockParam
 import com.anthropic.models.messages.ToolUnion
 import com.anthropic.models.messages.ToolUseBlock
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.concurrent.thread
 import kotlin.jvm.optionals.getOrNull
 
 val MODELL: String = Miljo.hent("MODELL", "claude-sonnet-5-5")
@@ -148,20 +149,31 @@ private fun løkke(oppsett: Oppsett, oppgave: String, nivå: Int, fra: String?):
             }
         }
 
-        // Modellen kan be om flere verktøy samtidig. De kjøres ett og ett, og alle
-        // resultatene må tilbake i én og samme melding.
-        val resultater = svar.content().mapNotNull { it.toolUse().getOrNull() }.map { kall ->
-            @Suppress("UNCHECKED_CAST")
-            val input = kall._input().convert(Map::class.java) as Map<String, Any?>? ?: emptyMap()
-            logg.skriv(oransje("→ ${kall.name()}") + grå(" ${kort(Json.kompakt(input), 200)}"))
-            dybde.set(nivå)
-            forelder.set(oppsett.navn)
-            try {
-                kjørVerktøy(etterNavn, kall, input, logg, oppsett.navn)
-            } finally {
-                dybde.set(nivå - 1)
-                forelder.set(fra)
-            }
+        // Modellen kan be om flere verktøy samtidig. De kjøres i hver sin tråd, så
+        // nissene jobber samtidig og agenten venter på den tregeste. Alle
+        // resultatene må tilbake i én og samme melding, i samme rekkefølge.
+        // Trådene arver dybde og forelder fra denne tråden når de startes.
+        val kallene = svar.content().mapNotNull { it.toolUse().getOrNull() }
+        dybde.set(nivå)
+        forelder.set(oppsett.navn)
+        val resultater = try {
+            val svarene = arrayOfNulls<ContentBlockParam>(kallene.size)
+            kallene.mapIndexed { i, kall ->
+                @Suppress("UNCHECKED_CAST")
+                val input = kall._input().convert(Map::class.java) as Map<String, Any?>? ?: emptyMap()
+                logg.skriv(oransje("→ ${kall.name()}") + grå(" ${kort(Json.kompakt(input), 200)}"))
+                thread(name = "${oppsett.navn}-${kall.name()}") {
+                    svarene[i] = try {
+                        kjørVerktøy(etterNavn, kall, input, logg, oppsett.navn)
+                    } catch (e: Throwable) {
+                        feil(kall, e.message ?: e.toString(), logg)
+                    }
+                }
+            }.forEach { it.join() }
+            svarene.map { it!! }
+        } finally {
+            dybde.set(nivå - 1)
+            forelder.set(fra)
         }
         messages += MessageParam.ofUserOfContentBlockParams(resultater)
     }
